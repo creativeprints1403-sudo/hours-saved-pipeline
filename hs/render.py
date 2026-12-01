@@ -72,9 +72,9 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
     total = t
 
     vo = np.concatenate(audio)
-    fx = sound.effects(len(vo) / voice.RATE, cues)
+    fx = sound.effects(len(vo), cues)
     wav = work / "voice.wav"
-    voice.save(np.clip(vo + fx[: len(vo)] * 0.6, -1, 1), wav)
+    voice.save(np.clip(vo + fx * 0.6, -1, 1), wav)
     music = work / "music.wav"
     if MUSIC.exists():
         music = MUSIC

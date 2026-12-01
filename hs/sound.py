@@ -86,14 +86,14 @@ def clicks(seconds, rng):
     return out
 
 
-def effects(total, cues, seed=2):
-    """cues: list of (time, kind, length). Returns a mono track of `total` seconds."""
+def effects(n, cues, seed=2):
+    """cues: list of (time, kind, length). Returns a mono track of exactly n samples."""
     rng = np.random.default_rng(seed)
-    out = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    out = np.zeros(n + SR, dtype=np.float32)
     for t, kind, ln in cues:
         clip = {"whoosh": lambda: whoosh(rng), "pop": pop, "type": lambda: clicks(ln, rng)}[kind]()
         p = int(t * SR)
         k = min(len(out) - p, len(clip))
-        if k > 0:
+        if p >= 0 and k > 0:
             out[p:p + k] += clip[:k]
-    return out[: int(total * SR)]
+    return out[:n]
