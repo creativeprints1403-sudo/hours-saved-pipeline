@@ -19,7 +19,7 @@ You review the videos once a week and approve them. Nothing goes public without 
 - **AdCut promo:** the `[promo]` section of `config.toml` puts the AdCut pitch at the top of every
   description, adds a call to action on screen in the last seconds of each video, and writes a comment
   for the AdCut comment. Once `GOOGLE_YOUTUBE_REFRESH_TOKEN` is set, the "Post AdCut comment" action
-  posts that comment on every public video each hour. YouTube's API can't pin comments, so pinning
+  posts that comment each hour on public videos whose own title, tags or description mention AdCut. YouTube's API can't pin comments, so pinning
   stays one tap: open the video's comments, three dots, Pin. Set `enabled = false` to turn it all off.
 - **Promo on videos already posted:** Actions tab, "Add promo to existing videos". Run it unticked first
   to see the list, then ticked to apply. Needs the `GOOGLE_YOUTUBE_REFRESH_TOKEN` secret (see the table).
