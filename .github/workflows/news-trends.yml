@@ -1,0 +1,30 @@
+name: AI news - find trending stories
+
+on:
+  schedule:
+    - cron: "7 3 * * 1,4"   # Monday and Thursday 03:07 UTC, before the script is written
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: news-trends
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find trending AI stories (Hacker News, Reddit, Google News, Google Trends)
+        run: python -m hs.trends --print
+      - name: Save news/trends.json
+        run: |
+          git config user.name "hours-saved-bot"
+          git config user.email "hours-saved-bot@users.noreply.github.com"
+          git add news/trends.json
+          git commit -m "Trending AI stories $(date -u +%F)" || exit 0
+          git pull --rebase -q origin main && git push
