@@ -31,6 +31,29 @@ def _creds() -> Credentials:
     )
 
 
+def youtube_promo():
+    """YouTube client for the promo jobs (comments, old descriptions). Uses the separate
+    GOOGLE_YOUTUBE_REFRESH_TOKEN, since in "drive" mode the main token only has drive.file."""
+    if os.environ.get("GOOGLE_YOUTUBE_REFRESH_TOKEN"):
+        os.environ["GOOGLE_REFRESH_TOKEN"] = os.environ["GOOGLE_YOUTUBE_REFRESH_TOKEN"]
+    return build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+
+
+def channel_uploads(yt, limit=None):
+    """(channel id, video ids of the channel's uploads, newest first)."""
+    ch = yt.channels().list(part="id,contentDetails", mine=True).execute()["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, page = [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50,
+                                    pageToken=page).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r["items"]]
+        page = r.get("nextPageToken")
+        if not page or (limit and len(ids) >= limit):
+            break
+    return ch["id"], ids[:limit] if limit else ids
+
+
 def _drive_folder(drive, name: str, parent: str = None) -> str:
     q = f"name = '{name}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"
     if parent:
