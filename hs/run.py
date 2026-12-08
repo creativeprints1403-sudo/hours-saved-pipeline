@@ -101,6 +101,14 @@ def short_tags(sh, plan):
     return tags + ["shorts"] if "shorts" not in [t.lower() for t in tags] else tags
 
 
+def showcase_ads(cfg):
+    """AdCut ads to play at the end of the videos (assets/adcut/*.mp4), in a fixed order."""
+    promo = cfg.get("promo", {})
+    if not promo.get("enabled"):
+        return []
+    return sorted((ROOT / promo.get("showcase_dir", "assets/adcut")).glob("*.mp4"))
+
+
 def make(topic, next_title, cfg, plan_path=None):
     out = ROOT / "out" / f"{topic['id']}-{slug(topic['title'])}"
     work = out / "work"
@@ -122,8 +130,12 @@ def make(topic, next_title, cfg, plan_path=None):
                          "(see PLAN-WRITING.md) or set the ANTHROPIC_API_KEY secret.")
     (out / "plan.json").write_text(plan.model_dump_json(indent=2))
 
+    ads = showcase_ads(cfg)
+    pick = lambda i: ads[(int(re.sub(r"\D", "", topic["id"]) or 0) + i) % len(ads)] if ads else None
+
     print("Rendering long video")
-    starts, total = render.build(plan.scenes, out / "video.mp4", work / "long", channel, render.LONG, cfg=cfg)
+    starts, total = render.build(plan.scenes, out / "video.mp4", work / "long", channel, render.LONG, cfg=cfg,
+                                 showcase=pick(0))
     thumbnail.make(plan.thumbnail_words, plan.thumbnail_tool, out / "thumbnail.jpg",
                    before=plan.thumbnail_before, after=plan.thumbnail_after)
     items = [{"file": "video.mp4", "title": plan.title, "thumbnail": "thumbnail.jpg", "captions": "video.srt",
@@ -132,7 +144,7 @@ def make(topic, next_title, cfg, plan_path=None):
     for i, sh in enumerate(plan.shorts[: cfg["weekly"]["shorts_per_video"]], 1):
         print(f"Rendering Short {i}")
         render.build(sh.scenes, out / f"short-{i}.mp4", work / f"short{i}", channel, render.SHORT,
-                     hook=sh.hook, burn_captions=True, cfg=cfg)
+                     hook=sh.hook, burn_captions=True, cfg=cfg, showcase=pick(i))
         items.append({"file": f"short-{i}.mp4", "title": sh.title, "thumbnail": None, "captions": None,
                       "description": description(plan, "", cfg, short=sh),
                       "tags": short_tags(sh, plan), "short": i})

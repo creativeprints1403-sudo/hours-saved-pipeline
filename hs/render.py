@@ -1,11 +1,13 @@
 """Assemble cards and narration into an MP4 with ffmpeg, plus caption files."""
+import json
 import re
 import subprocess
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
-from . import cards, motion, sound, voice
+from . import cards, motion, screen, sound, voice
 
 LONG = (1920, 1080)
 SHORT = (1080, 1920)
@@ -39,10 +41,16 @@ def _chunks(text: str, start: float, dur: float, max_words: int):
 
 
 def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str = "",
-          burn_captions: bool = False, cfg: dict = None):
-    """Render an animated video from scenes. Returns (chapter starts, total seconds)."""
+          burn_captions: bool = False, cfg: dict = None, showcase: Path = None):
+    """Render an animated video from scenes. Returns (chapter starts, total seconds).
+
+    showcase: an AdCut ad (mp4) to play on a phone at the end, with the promo voice line."""
     work.mkdir(parents=True, exist_ok=True)
     vertical = size[1] > size[0]
+    cfg = cfg or {}
+    promo = cfg.get("promo", {})
+    look = cfg.get("video", {}).get("look", "screen")
+    events = screen.events if look == "screen" else motion.events
 
     # 1. Voice first, so every scene's length is known before drawing.
     parts = []  # (kind, payload, start, dur)
@@ -66,8 +74,18 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
         label = f"STEP {step}" if sc.card.kind == "steps" else ""
         parts.append(("scene", sc.card, t, dur, label))
         cues.append((t, "whoosh", 0))
-        cues += [(t + ct, kind, ln) for ct, kind, ln in motion.events(sc.card, dur)]
+        cues += [(t + ct, kind, ln) for ct, kind, ln in events(sc.card, dur)]
         captions += list(_chunks(sc.voiceover, t, dur, 4 if burn_captions else 10))
+        t += dur
+    show_line = promo.get("showcase_voiceover_short" if vertical else "showcase_voiceover", "")
+    if promo.get("enabled") and showcase and showcase.exists() and show_line:
+        a = voice.speak(show_line, cfg)
+        dur = max(len(a) / voice.RATE, 5.0)
+        a = np.pad(a, (0, int(dur * voice.RATE) - len(a)))
+        audio.append(a)
+        parts.append(("showcase", showcase, t, dur, ""))
+        cues.append((t, "whoosh", 0))
+        captions += list(_chunks(show_line, t, len(a) / voice.RATE, 4 if burn_captions else 10))
         t += dur
     total = t
 
@@ -104,32 +122,79 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
            "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out_mp4)]
-    promo = (cfg or {}).get("promo", {})
     cta_len = 0.0
     if promo.get("enabled") and promo.get("cta_title"):
         cta_len = min(float(promo.get("cta_seconds_short" if vertical else "cta_seconds", 10)), total * 0.4)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    n = int(round(total * motion.FPS))
+    director = screen.Director(size, channel)
+    fade = int(0.25 * motion.FPS)  # short crossfade between scenes, like cutting between windows
     k = 0
+    last = None
     for kind, payload, st, dur, label in parts:
         end = int(round((st + dur) * motion.FPS))
+        first = k
+        ad = _AdFrames(payload, screen.phone_geometry(size)[2:]) if kind == "showcase" else None
         while k < end:
             gt = k / motion.FPS
             lt = gt - st
             if kind == "hook":
-                img = motion.hook(payload, size, channel, lt, gt)
+                img = (director.hook(payload, lt) if look == "screen"
+                       else motion.hook(payload, size, channel, lt, gt))
+            elif kind == "showcase":
+                img = screen.showcase(ad.next(), size, lt, promo.get("showcase_title", "Made with AdCut"),
+                                      _caption(payload))
+            elif look == "screen":
+                img = director.scene(payload, label, lt, dur, None if vertical else gt / total)
             else:
                 img = motion.scene(payload, size, channel, label, lt, dur, gt,
                                    None if vertical else gt / total)
+            if last is not None and k - first < fade:
+                img = Image.blend(last, img, (k - first + 1) / (fade + 1))
             if cta_len and gt >= total - cta_len:
                 img = motion.cta(img, size, promo["cta_title"], promo.get("cta_subtitle", ""),
                                  gt - (total - cta_len), total - gt)
             proc.stdin.write(img.tobytes())
             k += 1
+            if k == end:
+                last = img
+        if ad:
+            ad.close()
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg failed")
     return starts, total
+
+
+def _caption(mp4: Path) -> str:
+    meta = mp4.with_suffix(".json")
+    if meta.exists():
+        return json.loads(meta.read_text()).get("caption", "")
+    return ""
+
+
+class _AdFrames:
+    """Frames of an AdCut ad, decoded by ffmpeg at the phone's screen size, looping."""
+
+    def __init__(self, mp4: Path, size):
+        self.size = (int(size[0]) // 2 * 2, int(size[1]) // 2 * 2)
+        self.orig = size
+        w, h = self.size
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-i", str(mp4), "-an",
+             "-vf", f"fps={motion.FPS},scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}",
+             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.last = Image.new("RGB", self.size, (0, 0, 0))
+
+    def next(self):
+        w, h = self.size
+        buf = self.proc.stdout.read(w * h * 3)
+        if len(buf) == w * h * 3:
+            self.last = Image.frombytes("RGB", self.size, buf)
+        return self.last.resize(tuple(map(int, self.orig))) if self.size != tuple(map(int, self.orig)) else self.last
+
+    def close(self):
+        self.proc.kill()
+        self.proc.wait()
 
 
 def _write_ass(captions, path: Path, size):

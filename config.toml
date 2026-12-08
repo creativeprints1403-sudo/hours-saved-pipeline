@@ -16,6 +16,16 @@ cta_title = "Make your own ad in minutes"
 cta_subtitle = "Link in the description"
 cta_seconds = 10         # last seconds of the long video that show the call to action
 cta_seconds_short = 6    # same for Shorts (they are under a minute)
+# Every video ends by playing a real ad made with AdCut on a phone (the ads in assets/adcut/,
+# taking turns week by week). Add more with the "Add AdCut showcase ads" workflow (see README).
+showcase_title = "Made with AdCut"
+showcase_voiceover = "One last thing. This ad was made with AdCut from a few product photos, in a couple of minutes. If you sell anything online, you can make ads like this for your own products. The link is in the description."
+showcase_voiceover_short = "I made this ad with AdCut from a few product photos. Link in the description."
+
+[video]
+# "screen": every scene looks like a screen recording (app windows, typing, mouse, camera zoom).
+# "cards": the older animated text cards.
+look = "screen"
 
 # Direct affiliate links by tool name. When a video's main tool is listed here, its link goes
 # on the first line of the description. Example: ElevenLabs = "https://try.elevenlabs.io/abc"

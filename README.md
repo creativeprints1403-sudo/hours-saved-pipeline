@@ -5,7 +5,9 @@ Every Wednesday this repository makes the week's videos on its own:
 1. takes the next topic from `topics.csv`
 2. uses the script a scheduled Claude task saved in `plans/` (see PLAN-WRITING.md), or writes one with the Claude API if `ANTHROPIC_API_KEY` is set
 3. records the narration with a free AI voice (Kokoro)
-4. draws branded cards and renders a 1080p tutorial and three vertical Shorts with captions
+4. renders a 1080p tutorial and three vertical Shorts with captions, in a screen-recording look: each scene plays
+   in a real-looking app window (AI chat, spreadsheet or notes) with typing, a moving mouse and a camera that zooms
+   in on the action. Each video ends with a real AdCut ad playing on a phone, then the AdCut call to action
 5. makes the thumbnail
 6. sends everything to Google Drive (`mode = "drive"`) or uploads private, scheduled drafts to YouTube (`mode = "youtube"`)
 7. marks the topic as done
@@ -20,6 +22,12 @@ You review the videos once a week and approve them. Nothing goes public without 
   description, adds a call to action on screen in the last seconds of each video, and writes a comment
   to pin in `POST-THIS.txt`. YouTube's API can't pin comments, so pinning stays a two-tap job in the app.
   Set `enabled = false` to turn it off.
+- **AdCut ads shown in the videos:** the `.mp4` files in `assets/adcut/` take turns, one per video. To add one,
+  make the ad in AdCut, copy its download link, and add a line to `assets/adcut/add.txt` on GitHub:
+  `my-ad-name | <download link> | From 4 product photos, in about 2 minutes`. Committing it runs
+  "Add AdCut showcase ads", which downloads the video and saves the caption. Download links expire after about
+  6 hours. The voice line and title are `showcase_*` in `[promo]`.
+- **Look:** `[video] look = "screen"` (screen recording) or `"cards"` (the older animated text cards).
 - **Promo on videos already posted:** Actions tab, "Add promo to existing videos". Run it unticked first
   to see the list, then ticked to apply. Needs the `GOOGLE_YOUTUBE_REFRESH_TOKEN` secret (see the table).
 - **Make a video now:** Actions tab, "Weekly videos", "Run workflow". Type a topic number or leave it empty for the next one.

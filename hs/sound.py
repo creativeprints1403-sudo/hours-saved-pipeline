@@ -73,6 +73,14 @@ def pop():
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 60) * 0.35).astype(np.float32)
 
 
+def click():
+    """A soft mouse click."""
+    L = int(0.03 * SR)
+    t = np.arange(L) / SR
+    return (np.sin(2 * np.pi * 2200 * t) * np.exp(-t * 260) * 0.25 +
+            np.sin(2 * np.pi * 900 * t) * np.exp(-t * 180) * 0.15).astype(np.float32)
+
+
 def clicks(seconds, rng):
     """Soft keyboard ticks for a typing animation."""
     L = int(seconds * SR)
@@ -91,7 +99,8 @@ def effects(total, cues, seed=2):
     rng = np.random.default_rng(seed)
     out = np.zeros(int(total * SR) + SR, dtype=np.float32)
     for t, kind, ln in cues:
-        clip = {"whoosh": lambda: whoosh(rng), "pop": pop, "type": lambda: clicks(ln, rng)}[kind]()
+        clip = {"whoosh": lambda: whoosh(rng), "pop": pop, "type": lambda: clicks(ln, rng),
+                "click": click}[kind]()
         p = int(t * SR)
         k = min(len(out) - p, len(clip))
         if k > 0:
