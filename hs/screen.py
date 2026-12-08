@@ -206,7 +206,7 @@ class Screen:
         tw = max(int(200 * u), int(d.textlength(label, font=tf) + 60 * u))
         d.rounded_rectangle([tx0, y0 + int(8 * u), tx0 + tw, y0 + self.bar_h + int(10 * u)], radius=int(9 * u),
                             fill=WIN)
-        icon = {"chat": BLUE, "sheet": GREEN, "notes": AMBER}[app]
+        icon = {"chat": BLUE, "sheet": GREEN, "notes": AMBER, "adcut": (124, 58, 237)}[app]
         d.rounded_rectangle([tx0 + int(14 * u), y0 + int(19 * u), tx0 + int(30 * u), y0 + int(35 * u)],
                             radius=int(4 * u), fill=icon)
         d.text((tx0 + int(40 * u), y0 + int(17 * u)), label, font=tf, fill=TEXT)
@@ -225,6 +225,7 @@ class Screen:
         d.arc([lx + int(2 * u), ly - int(9 * u), lx + int(9 * u), ly + int(2 * u)], 180, 360, fill=MUTED,
               width=max(1, int(2 * u)))
         place = {"chat": "workspace / AI assistant / new chat", "sheet": "workspace / spreadsheets / sales-2026",
+                 "adcut": "adcut.onrender.com / new ad",
                  "notes": "workspace / notes / " + re.sub(r"[^a-z0-9]+", "-", tab.lower()).strip("-")[:30]}[app]
         d.text((lx + int(24 * u), ay0 + int(7 * u)), place, font=ui(15 * u), fill=MUTED)
         return img
@@ -546,7 +547,8 @@ def _result(formula):
         return _REPS[h % 7]
     if f.startswith("=IF") and "IFS(" not in f:
         return ["Yes", "On track", "Over budget"][h % 3]
-    if any(k in f for k in ("TEXT", "CONCAT", "&", "LEFT", "RIGHT", "PROPER", "TRIM", "UPPER")):
+    if not any(k in f for k in ("SUM", "COUNT", "AVERAGE", "MAX", "MIN")) and \
+            any(k in f for k in ("TEXT", "CONCAT", "&", "LEFT", "RIGHT", "PROPER", "TRIM", "UPPER")):
         return f"{_REGIONS[h % 4]}-{_PRODUCTS[h % 6]}"
     if "COUNT" in f:
         return str(4 + h % 60)
@@ -653,7 +655,10 @@ def _sheet(scr, img, card, t, dur):
             d.rectangle([tx0 + 2, y + 2, tx1 - 2, y + rh - 2], fill=WIN)
             p = ease_out((t - fin) / 0.25)
             col = tuple(int(GREEN[j] * (1 - p) + TEXT[j] * p) for j in range(3))
-            d.text((tx1 - int(12 * u) - d.textlength(val, font=lf), y + int(11 * u)), val, font=lf, fill=col)
+            vx = tx0 + (tx1 - tx0) * 0.55 - d.textlength(val, font=lf)  # kept clear of the window edge
+            d.text((max(tx0 + int(12 * u), vx), y + int(11 * u)), val, font=lf, fill=col)
+            if t - fin < 1.2:
+                focus, zoom = ((tx0 + tx1) / 2 - (tx1 - tx0) * 0.3, y), (1.3 if not v else 1.1)
     y = gy0 + rh * cells[cur_i]
     cursor = (tx0 + (tx1 - tx0) * 0.55, y + rh * 0.6)
     if t >= st - 0.12:
@@ -916,4 +921,248 @@ def showcase(ad_frame, size, t, title, subtitle):
         for line in wrap(d, subtitle, sf, int(w * 0.42)):
             d.text((tx, ty), line, font=sf, fill=(60, 70, 90))
             ty += int(sf.size * 1.4)
+    return img
+
+
+# ---------- AdCut: how it works (long videos), and the separate AdCut Short ----------
+STYLES = [("sale", "Sale"), ("elegant", "Elegant"), ("bold", "Bold"), ("festival", "Festival"),
+          ("motion", "AI Motion"), ("splash", "AI Splash")]
+PURPLE = (124, 58, 237)
+
+
+def _thumb(photo, w, h):
+    """Cover-crop a photo to w x h."""
+    pw, ph = photo.size
+    k = max(w / pw, h / ph)
+    im = photo.resize((max(1, int(pw * k)), max(1, int(ph * k))), Image.BICUBIC)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+class AdcutDemo:
+    """A simplified AdCut screen that walks through making the ad: photos in, AI copy, pick a style,
+    render. Then the finished ad plays on a phone. phases: times (s) of step 1, 2, 3 and the ad."""
+
+    def __init__(self, size, ad, photos, phases):
+        self.size = size
+        self.d = Director(size, "AdCut")
+        self.ad = ad            # dict: headline, offer, cta, style, caption
+        self.photos = photos    # PIL images
+        self.phases = phases
+
+    def frame(self, t, ad_frame):
+        p1, p2, p3, p4 = self.phases
+        if t >= p4:
+            return showcase(ad_frame, self.size, t - p4, "Made with AdCut", self.ad.get("caption", ""))
+        scr = self.d.scr
+        img = scr.window("adcut", "AdCut - new ad").copy()
+        dr = ImageDraw.Draw(img)
+        u, v = scr.u, scr.vertical
+        cx0, cy0, cx1, cy1 = scr.content
+        step = 0 if t < p1 else 1 if t < p2 else 2 if t < p3 else 3
+        # step list along the top
+        names = ["Add photos", "AI writes the copy", "Pick a style"]
+        sf = ui(26 * u * (1.1 if v else 1), "semi")
+        x, y = cx0 + int(40 * u), cy0 + int(30 * u)
+        for i, n in enumerate(names):
+            on = step == i + 1
+            done = step > i + 1
+            col = PURPLE if on else GREEN if done else (170, 175, 186)
+            r = int(18 * u)
+            dr.ellipse([x, y, x + 2 * r, y + 2 * r], fill=col)
+            num = "✓" if done else str(i + 1)
+            nf = ui(20 * u, "semi") if not done else ui(20 * u, "mono")
+            dr.text((x + r - dr.textlength(num, font=nf) / 2, y + int(6 * u)), num, font=nf, fill=WHITE)
+            if not v or on:
+                dr.text((x + 2 * r + int(12 * u), y + int(5 * u)), n, font=sf, fill=TEXT if on else MUTED)
+                x += int(2 * r + 12 * u + dr.textlength(n, font=sf) + 40 * u)
+            else:
+                x += int(2 * r + 20 * u)
+        top = y + int(80 * u)
+        focus, zoom, cursor, click = ((cx0 + cx1) / 2, (top + cy1) / 2), 1.08, (cx1 - 200 * u, cy1 - 150 * u), None
+        n = len(self.photos)
+        cols = min(n, 4) if not v else min(n, 2)
+        gap = int(24 * u)
+        tw = int((cx1 - cx0 - 80 * u - gap * (cols - 1)) / cols) if not v else int((cx1 - cx0 - 80 * u - gap) / 2)
+        tw = min(tw, int(400 * u))
+        th = tw
+        if step <= 1:
+            # upload area with photos dropping in
+            dz = [cx0 + int(40 * u), top, cx1 - int(40 * u), cy1 - int(40 * u)]
+            dr.rounded_rectangle(dz, radius=int(18 * u), outline=(196, 181, 253), width=max(2, int(3 * u)),
+                                 fill=(250, 248, 255))
+            hint = "Drop product photos here"
+            hf = ui(26 * u, "semi")
+            shown = 0
+            if step == 1:
+                shown = min(n, int((t - p1) / max(0.3, (p2 - p1) * 0.7 / n)) + 1)
+            if not shown:
+                dr.text(((dz[0] + dz[2]) / 2 - dr.textlength(hint, font=hf) / 2, (dz[1] + dz[3]) / 2), hint,
+                        font=hf, fill=PURPLE)
+            gx = dz[0] + int(40 * u)
+            gy = dz[1] + int(40 * u)
+            for i in range(shown):
+                c, r = i % cols, i // cols
+                x0 = gx + c * (tw + gap)
+                y0 = gy + r * (th + gap)
+                a = ease_out((t - p1 - i * max(0.3, (p2 - p1) * 0.7 / n)) / 0.3)
+                img.paste(_thumb(self.photos[i], tw, th), (x0, int(y0 - (1 - a) * 40 * u)))
+                cursor = (x0 + tw * 0.6, y0 + th * 0.6)
+            if shown:
+                click = p1
+                focus, zoom = ((dz[0] + dz[2]) / 2, gy + th), 1.08
+        else:
+            # left: small photo strip; right: the form
+            sx = cx0 + int(40 * u)
+            small = int(190 * u)
+            for i in range(n):
+                img.paste(_thumb(self.photos[i], small, small), (sx + i * (small + int(12 * u)), top))
+            fy = top + small + int(40 * u)
+            lf = ui(21 * u, "semi")
+            vf = ui(36 * u * (1.1 if v else 1))
+            fields = [("Headline", self.ad.get("headline", "")), ("Offer", self.ad.get("offer", "")),
+                      ("Call to action", self.ad.get("cta", ""))]
+            if step == 2:
+                for k, (label, val) in enumerate(fields):
+                    st = p2 + 0.3 + k * (p3 - p2 - 0.5) / 3
+                    shown = typed(val, st, t, cps=40, max_time=(p3 - p2) / 3.5)
+                    dr.text((sx, fy), label.upper(), font=lf, fill=MUTED)
+                    box = [sx, fy + int(30 * u), cx1 - int(40 * u), fy + int(30 * u) + int(vf.size * 1.9)]
+                    dr.rounded_rectangle(box, radius=int(10 * u), outline=LINE, width=max(1, int(2 * u)))
+                    txt = shown
+                    while txt and dr.textlength(txt, font=vf) > box[2] - box[0] - 40 * u:
+                        txt = txt[1:]
+                    dr.text((sx + int(18 * u), box[1] + int(vf.size * 0.42)), txt, font=vf, fill=TEXT)
+                    if shown and len(shown) < len(val):
+                        ex = sx + int(18 * u) + dr.textlength(txt, font=vf)
+                        _caret(dr, ex, box[1] + int(vf.size * 0.4), vf.size, u, t)
+                        focus, zoom = ((cx0 + cx1) / 2, box[1]), 1.12 if not v else 1.05
+                    fy = box[3] + int(30 * u)
+                badge = "Written by AdCut AI"
+                bf = ui(20 * u, "semi")
+                dr.rounded_rectangle([sx, fy, sx + dr.textlength(badge, font=bf) + int(36 * u), fy + int(44 * u)],
+                                     radius=int(22 * u), fill=(237, 233, 254))
+                dr.text((sx + int(18 * u), fy + int(10 * u)), badge, font=bf, fill=PURPLE)
+            else:
+                # style chips, a click on the ad's style, then a progress bar
+                dr.text((sx, fy), "STYLE", font=lf, fill=MUTED)
+                fy += int(40 * u)
+                cf = ui(32 * u * (1.1 if v else 1), "semi")
+                chosen = self.ad.get("style", "motion")
+                x = sx
+                pick_at = p3 + (p4 - p3) * 0.3
+                for sid, name in STYLES:
+                    cw = int(dr.textlength(name, font=cf) + 50 * u)
+                    if x + cw > cx1 - int(40 * u):
+                        x = sx
+                        fy += int(80 * u)
+                    on = sid == chosen and t >= pick_at
+                    dr.rounded_rectangle([x, fy, x + cw, fy + int(60 * u)], radius=int(30 * u),
+                                         fill=PURPLE if on else WIN, outline=PURPLE if sid == chosen else LINE,
+                                         width=max(1, int(2 * u)))
+                    dr.text((x + int(25 * u), fy + int(14 * u)), name, font=cf, fill=WHITE if on else TEXT)
+                    if sid == chosen:
+                        cursor = (x + cw * 0.6, fy + int(40 * u))
+                        focus, zoom = ((cx0 + cx1) / 2, fy), 1.1 if not v else 1.04
+                        if t >= pick_at - 0.1:
+                            click = pick_at - 0.1
+                    x += cw + int(16 * u)
+                fy += int(110 * u)
+                go_at = p3 + (p4 - p3) * 0.55
+                bw = int(300 * u)
+                btn = [sx, fy, sx + bw, fy + int(70 * u)]
+                dr.rounded_rectangle(btn, radius=int(14 * u), fill=TEXT)
+                bt = "Make video"
+                bfn = ui(28 * u, "semi")
+                dr.text((sx + bw / 2 - dr.textlength(bt, font=bfn) / 2, fy + int(18 * u)), bt, font=bfn, fill=WHITE)
+                if t >= go_at - 0.4:
+                    cursor = (sx + bw * 0.6, fy + int(45 * u))
+                if t >= go_at:
+                    click = go_at
+                    prog = ease_out((t - go_at) / max(0.3, p4 - go_at))
+                    py = fy + int(100 * u)
+                    dr.rounded_rectangle([sx, py, cx1 - int(40 * u), py + int(16 * u)], radius=int(8 * u),
+                                         fill=(233, 235, 240))
+                    dr.rounded_rectangle([sx, py, sx + (cx1 - int(40 * u) - sx) * prog, py + int(16 * u)],
+                                         radius=int(8 * u), fill=PURPLE)
+                    msg = "Bringing your photos to life…" if prog < 0.95 else "Your ad is ready"
+                    dr.text((sx, py + int(30 * u)), msg, font=ui(22 * u), fill=MUTED)
+                    focus, zoom = ((cx0 + cx1) / 2, py), 1.06 if not v else 1.02
+        self.d._mouse(img, cursor, click, t)
+        box = self.d._camera(focus, zoom, t)
+        return self.d._finish(img, box, None)
+
+
+def photo_stack(photos, size, t, label):
+    """The AdCut Short's 'before': the product photos fanned out, landing one by one."""
+    w, h = size
+    s = w / 1080 * 1.3 if h > w else w / 1920
+    img = motion_bg(size, t * 2)
+    d = ImageDraw.Draw(img)
+    n = len(photos)
+    pw = int(w * (0.62 if n == 1 else 0.5))
+    for i, ph in enumerate(photos):
+        a = clamp(back_out((t - 0.25 - i * 0.35) / 0.35), 0, 1.1)
+        if a <= 0:
+            continue
+        ang = (i - (n - 1) / 2) * 9
+        th = _thumb(ph, pw, pw).convert("RGBA")
+        frame = Image.new("RGBA", (pw + 24, pw + 24), (255, 255, 255, 255))
+        frame.paste(th, (12, 12))
+        k = 0.6 + 0.4 * clamp(a, 0, 1)
+        frame = frame.resize((int(frame.width * k), int(frame.height * k)), Image.BICUBIC)
+        frame = frame.rotate(ang, expand=True, resample=Image.BICUBIC)
+        cx = w / 2 + (i - (n - 1) / 2) * w * 0.12
+        cy = h * 0.52 + abs(i - (n - 1) / 2) * h * 0.015
+        img.paste(frame, (int(cx - frame.width / 2), int(cy - frame.height / 2)), frame)
+    lf, ll = fit(d, label.upper(), "bold", w - int(140 * s), 2, int(96 * s), int(56 * s))
+    y = int(h * 0.14)
+    a = ease_out(t / 0.3)
+    for line in ll:
+        d.text(((w - d.textlength(line, font=lf)) / 2, y - (1 - a) * 30 * s), line, font=lf, fill=YELLOW)
+        y += int(lf.size * 1.12)
+    return img
+
+
+def ad_fullscreen(ad_frame, size, t):
+    """The real AdCut ad, full screen, with a small 'Made with AdCut' tag."""
+    w, h = size
+    img = ad_frame.copy() if ad_frame.size == size else _thumb(ad_frame, w, h)
+    d = ImageDraw.Draw(img)
+    s = w / 1080 * 1.3
+    tag = "Made with AdCut"
+    f = ui(int(30 * s), "brand")
+    tw = d.textlength(tag, font=f)
+    a = ease_out((t - 0.4) / 0.4)
+    x, y = int(40 * s), int(h * 0.05) - int((1 - a) * 40 * s)
+    d.rounded_rectangle([x, y, x + tw + int(44 * s), y + int(62 * s)], radius=int(31 * s), fill=NAVY)
+    d.text((x + int(22 * s), y + int(14 * s)), tag, font=f, fill=YELLOW)
+    return img
+
+
+def try_card(size, t, title, url):
+    """End of the AdCut Short."""
+    w, h = size
+    s = w / 1080 * 1.3 if h > w else w / 1920
+    img = motion_bg(size, t * 2)
+    d = ImageDraw.Draw(img)
+    a = clamp(back_out(t / 0.35), 0, 1)
+    tf, tl = fit(d, title.upper(), "bold", w - int(140 * s), 3, int(110 * s), int(60 * s))
+    y = int(h * 0.33)
+    for line in tl:
+        d.text(((w - d.textlength(line, font=tf)) / 2, y + (1 - a) * 40 * s), line, font=tf, fill=WHITE)
+        y += int(tf.size * 1.12)
+    y += int(40 * s)
+    uf = ui(int(40 * s), "semi")
+    uw = d.textlength(url, font=uf)
+    d.rounded_rectangle([(w - uw) / 2 - int(36 * s), y, (w + uw) / 2 + int(36 * s), y + int(84 * s)],
+                        radius=int(42 * s), fill=YELLOW)
+    d.text(((w - uw) / 2, y + int(18 * s)), url, font=uf, fill=NAVY)
+    y += int(130 * s)
+    sub = "Link in the description"
+    sf = ui(int(36 * s), "semi")
+    d.text(((w - d.textlength(sub, font=sf)) / 2, y), sub, font=sf, fill=(200, 206, 220))
+    ay = y + int(70 * s) + int(abs(math.sin(t * 4)) * 14 * s)
+    r = int(26 * s)
+    d.polygon([(w / 2 - r, ay), (w / 2 + r, ay), (w / 2, ay + int(r * 1.4))], fill=YELLOW)
     return img

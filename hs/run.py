@@ -152,6 +152,18 @@ def make(topic, next_title, cfg, plan_path=None):
                       "description": description(plan, "", cfg, short=sh),
                       "tags": short_tags(sh, plan), "short": i})
 
+    if cfg["weekly"].get("adcut_short") and cfg.get("promo", {}).get("enabled"):
+        from . import adcut_short
+        ad = adcut_short.next_unused(cfg)
+        if ad:
+            print(f"Rendering AdCut Short ({ad.stem})")
+            adcut_short.build(ad, out / "adcut-short.mp4", work / "adcut", cfg, channel)
+            title, desc, tags = adcut_short.metadata(adcut_short.load_ad(ad), cfg)
+            items.append({"file": "adcut-short.mp4", "title": title, "thumbnail": None, "captions": None,
+                          "description": desc, "tags": tags, "short": 0, "adcut": ad.stem})
+        else:
+            print("No new AdCut ad for this week's AdCut Short: add one (see README, 'AdCut ads').")
+
     shutil.rmtree(work, ignore_errors=True)
     return out, plan, items
 
@@ -161,7 +173,9 @@ def schedule(items, cfg, now):
     long_at = next_slot(w["long_publish"], now + dt.timedelta(hours=36))
     after = long_at
     for it in items:
-        if not it["short"]:
+        if it.get("adcut"):
+            it["publish_at"] = next_slot(w.get("adcut_short_publish", "Thursday 14:00"), long_at)
+        elif not it["short"]:
             it["publish_at"] = long_at
         else:
             spec = w["shorts_publish"][(it["short"] - 1) % len(w["shorts_publish"])]
@@ -190,7 +204,9 @@ def post_sheet(out, plan, items, cfg=None):
             lines += ["", head, comment]
         if it["thumbnail"]:
             lines += ["", f"THUMBNAIL: {it['thumbnail']}"]
-        if it["short"]:
+        if it.get("adcut"):
+            lines += ["", "AUDIENCE: No, it's not made for kids.  This is the weekly AdCut Short."]
+        elif it["short"]:
             lines += ["", f"RELATED VIDEO: in the upload screen, set this to \"{plan.title}\" "
                       "so viewers can tap through to the full video."]
         else:
@@ -267,6 +283,11 @@ def main():
         post_sheet(out, plan, items, cfg)
         if args.command == "weekly" or args.upload:
             deliver(out, plan, items, cfg)
+            for it in items:
+                if it.get("adcut"):
+                    from .adcut_short import ad_dir
+                    with open(ad_dir(cfg) / "used.txt", "a") as f:
+                        f.write(it["adcut"] + "\n")
             topic["status"] = "done"
             write_topics(rows)
         print(f"Finished: {out}")

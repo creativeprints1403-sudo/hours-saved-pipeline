@@ -90,7 +90,7 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
         dur = max(len(a) / voice.RATE, 5.0)
         a = np.pad(a, (0, int(dur * voice.RATE) - len(a)))
         audio.append(a)
-        parts.append(("showcase", showcase, t, dur, ""))
+        parts.append(("showcase", showcase, t, dur, _phases(show_line, len(a) / voice.RATE)))
         cues.append((t, "whoosh", 0))
         captions += list(_chunks(show_line, t, len(a) / voice.RATE, 4 if burn_captions else 10))
         t += dur
@@ -141,6 +141,12 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
         end = int(round((st + dur) * motion.FPS))
         first = k
         ad = _AdFrames(payload, screen.phone_geometry(size)[2:]) if kind == "showcase" else None
+        demo = None
+        if kind == "showcase" and not vertical:
+            from .adcut_short import load_ad
+            info = load_ad(payload)
+            if info["photos_img"]:
+                demo = screen.AdcutDemo(size, info, info["photos_img"], label)
         while k < end:
             gt = k / motion.FPS
             lt = gt - st
@@ -149,6 +155,8 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
             elif kind == "hook":
                 img = (director.hook(payload, lt) if look == "screen"
                        else motion.hook(payload, size, channel, lt, gt))
+            elif demo:
+                img = demo.frame(lt, ad.next() if lt >= label[3] else None)
             elif kind == "showcase":
                 img = screen.showcase(ad.next(), size, lt, promo.get("showcase_title", "Made with AdCut"),
                                       _caption(payload))
@@ -172,6 +180,17 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg failed")
     return starts, total
+
+
+def _phases(text, dur):
+    """When the AdCut walkthrough reaches step 1, 2, 3 and the finished ad, from where the narration
+    says "step one", "step two", "step three" and "later" (falls back to even quarters)."""
+    low = text.lower()
+    out = []
+    for i, key in enumerate(["step one", "step two", "step three", "later"]):
+        k = low.find(key)
+        out.append(dur * k / len(low) if k >= 0 else dur * (0.15 + 0.2 * i))
+    return tuple(out)
 
 
 def _caption(mp4: Path) -> str:

@@ -16,11 +16,12 @@ cta_title = "Make your own ad in minutes"
 cta_subtitle = "Link in the description"
 cta_seconds = 10         # last seconds of the long video that show the call to action
 cta_seconds_short = 6    # same for Shorts (they are under a minute)
-# Every video ends by playing a real ad made with AdCut on a phone (the ads in assets/adcut/,
-# taking turns week by week). Add more with the "Add AdCut showcase ads" workflow (see README).
+# Long videos end with "how AdCut works": photos in, AI copy, pick a style, then a real AdCut ad from
+# assets/adcut/ plays on a phone. The walkthrough follows the words "step one", "step two",
+# "step three" and "later" in showcase_voiceover. Add ads with the "Add AdCut showcase ads" workflow.
 showcase_title = "Made with AdCut"
 showcase_on_shorts = false   # true: Shorts end with the AdCut ad too (can cut Shorts reach)
-showcase_voiceover = "One last thing. This ad was made with AdCut from a few product photos, in a couple of minutes. If you sell anything online, you can make ads like this for your own products. The link is in the description."
+showcase_voiceover = "One more thing. If you sell products online, this is how I make ads like this with AdCut. Step one: upload a few product photos. Step two: the AI writes the headline, the offer and a caption for every photo. Step three: pick a style, like AI Motion, where your photos start to move. A couple of minutes later, your ad is ready for Reels, Shorts and WhatsApp Status. The link is in the description."
 showcase_voiceover_short = "I made this ad with AdCut from a few product photos. Link in the description."
 
 [video]
@@ -33,6 +34,8 @@ look = "screen"
 [affiliate_links]
 
 [weekly]
+adcut_short = true       # one extra Short a week showing a real AdCut ad (each ad is used once)
+adcut_short_publish = "Thursday 14:00"
 long_videos = 1          # long tutorials made per weekly run
 shorts_per_video = 3     # vertical Shorts cut from each tutorial
 # Publish times in UTC. 14:00 UTC = 7:30 pm IST = morning in the US.
