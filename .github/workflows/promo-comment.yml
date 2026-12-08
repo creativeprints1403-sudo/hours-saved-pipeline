@@ -1,0 +1,39 @@
+name: Post AdCut comment
+
+# Every hour: comments the AdCut link on public videos that don't have it yet.
+# Does nothing until the GOOGLE_YOUTUBE_REFRESH_TOKEN secret is added.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Also check older videos (not just the newest 50)"
+        type: boolean
+        default: false
+
+concurrency: promo-comment
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_YOUTUBE_REFRESH_TOKEN: ${{ secrets.GOOGLE_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - name: Check for the YouTube token
+        if: env.GOOGLE_YOUTUBE_REFRESH_TOKEN == ''
+        run: echo "Add the GOOGLE_YOUTUBE_REFRESH_TOKEN secret to turn on automatic comments."
+      - uses: actions/checkout@v4
+        if: env.GOOGLE_YOUTUBE_REFRESH_TOKEN != ''
+      - uses: actions/setup-python@v5
+        if: env.GOOGLE_YOUTUBE_REFRESH_TOKEN != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: env.GOOGLE_YOUTUBE_REFRESH_TOKEN != ''
+        run: pip install -r requirements.txt
+      - name: Post comments
+        if: env.GOOGLE_YOUTUBE_REFRESH_TOKEN != ''
+        run: python -m hs.promo_comment ${{ inputs.all && '--all' || '' }}
