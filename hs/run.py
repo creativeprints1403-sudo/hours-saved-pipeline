@@ -146,7 +146,8 @@ def make(topic, next_title, cfg, plan_path=None):
     for i, sh in enumerate(plan.shorts[: cfg["weekly"]["shorts_per_video"]], 1):
         print(f"Rendering Short {i}")
         render.build(sh.scenes, out / f"short-{i}.mp4", work / f"short{i}", channel, render.SHORT,
-                     hook=sh.hook, burn_captions=True, cfg=cfg, showcase=pick(i))
+                     hook=sh.hook, burn_captions=True, cfg=cfg,
+                     showcase=pick(i) if cfg.get("promo", {}).get("showcase_on_shorts") else None)
         items.append({"file": f"short-{i}.mp4", "title": sh.title, "thumbnail": None, "captions": None,
                       "description": description(plan, "", cfg, short=sh),
                       "tags": short_tags(sh, plan), "short": i})

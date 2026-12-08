@@ -19,6 +19,7 @@ cta_seconds_short = 6    # same for Shorts (they are under a minute)
 # Every video ends by playing a real ad made with AdCut on a phone (the ads in assets/adcut/,
 # taking turns week by week). Add more with the "Add AdCut showcase ads" workflow (see README).
 showcase_title = "Made with AdCut"
+showcase_on_shorts = false   # true: Shorts end with the AdCut ad too (can cut Shorts reach)
 showcase_voiceover = "One last thing. This ad was made with AdCut from a few product photos, in a couple of minutes. If you sell anything online, you can make ads like this for your own products. The link is in the description."
 showcase_voiceover_short = "I made this ad with AdCut from a few product photos. Link in the description."
 
