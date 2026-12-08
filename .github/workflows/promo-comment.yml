@@ -1,6 +1,6 @@
 name: Post AdCut comment
 
-# Every hour: comments the AdCut link on public videos that don't have it yet.
+# Every hour: comments the AdCut link on public AdCut videos that don't have it yet.
 # Does nothing until the GOOGLE_YOUTUBE_REFRESH_TOKEN secret is added.
 on:
   schedule:
@@ -9,6 +9,14 @@ on:
     inputs:
       all:
         description: "Also check older videos (not just the newest 50)"
+        type: boolean
+        default: false
+      cleanup:
+        description: "Delete the AdCut comment from videos that aren't about AdCut"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Only list what would happen, change nothing"
         type: boolean
         default: false
 
@@ -36,4 +44,4 @@ jobs:
         run: pip install -r requirements.txt
       - name: Post comments
         if: env.GOOGLE_YOUTUBE_REFRESH_TOKEN != ''
-        run: python -m hs.promo_comment ${{ inputs.all && '--all' || '' }}
+        run: python -m hs.promo_comment ${{ inputs.all && '--all' || '' }} ${{ inputs.cleanup && '--cleanup' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }}
