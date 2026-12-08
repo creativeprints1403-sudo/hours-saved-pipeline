@@ -179,7 +179,12 @@ def post_sheet(out, plan, items, cfg=None):
         lines += ["", "=" * 60, f"FILE: {it['file']}  ->  {how}", f"SCHEDULE: {when}", "", "TITLE:", it["title"], "",
                   "DESCRIPTION:", it["description"], "", "TAGS:", ", ".join(it["tags"])]
         if comment := pinned_comment(cfg):
-            lines += ["", "PINNED COMMENT (after it's posted: comment this, then the three dots, Pin):", comment]
+            if os.environ.get("GOOGLE_YOUTUBE_REFRESH_TOKEN"):
+                head = ("PINNED COMMENT (posted for you within an hour of the video going public; "
+                        "just open its comments, tap the three dots, Pin):")
+            else:
+                head = "PINNED COMMENT (after it's posted: comment this, then the three dots, Pin):"
+            lines += ["", head, comment]
         if it["thumbnail"]:
             lines += ["", f"THUMBNAIL: {it['thumbnail']}"]
         if it["short"]:

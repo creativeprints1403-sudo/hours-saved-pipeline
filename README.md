@@ -20,8 +20,9 @@ You review the videos once a week and approve them. Nothing goes public without 
 - **Voice, schedule, links:** edit `config.toml`.
 - **AdCut promo:** the `[promo]` section of `config.toml` puts the AdCut pitch at the top of every
   description, adds a call to action on screen in the last seconds of each video, and writes a comment
-  to pin in `POST-THIS.txt`. YouTube's API can't pin comments, so pinning stays a two-tap job in the app.
-  Set `enabled = false` to turn it off.
+  for the AdCut comment. Once `GOOGLE_YOUTUBE_REFRESH_TOKEN` is set, the "Post AdCut comment" action
+  posts that comment on every public video each hour. YouTube's API can't pin comments, so pinning
+  stays one tap: open the video's comments, three dots, Pin. Set `enabled = false` to turn it all off.
 - **AdCut ads shown in the videos:** the `.mp4` files in `assets/adcut/` take turns, one per video. To add one,
   make the ad in AdCut, copy its download link, and add a line to `assets/adcut/add.txt` on GitHub:
   `my-ad-name | <download link> | From 4 product photos, in about 2 minutes`. Committing it runs
@@ -42,7 +43,7 @@ You review the videos once a week and approve them. Nothing goes public without 
 | `GOOGLE_CLIENT_ID` | Google Cloud console, Credentials, OAuth client |
 | `GOOGLE_CLIENT_SECRET` | same place |
 | `GOOGLE_REFRESH_TOKEN` | Google OAuth Playground (see the setup guide) |
-| `GOOGLE_YOUTUBE_REFRESH_TOKEN` | optional: a second OAuth Playground token with only `youtube.force-ssl`, for updating old videos |
+| `GOOGLE_YOUTUBE_REFRESH_TOKEN` | optional: a second OAuth Playground token with only `youtube.force-ssl`, for automatic comments and updating old videos |
 | `ELEVENLABS_API_KEY` | optional, only if `engine = "elevenlabs"` |
 
 ## Run it on your own computer

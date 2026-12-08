@@ -9,10 +9,7 @@ API v3, youtube.force-ssl) and save it as the GOOGLE_YOUTUBE_REFRESH_TOKEN secre
 Videos that already contain the promo link are skipped, so running it twice is safe.
 """
 import argparse
-import os
 import re
-
-from googleapiclient.discovery import build
 
 from . import google_apis
 from .run import load_config
@@ -29,20 +26,8 @@ def main():
     link = re.search(r"https?://\S+", text)
     marker = link.group(0) if link else text.splitlines()[0]
 
-    if os.environ.get("GOOGLE_YOUTUBE_REFRESH_TOKEN"):
-        os.environ["GOOGLE_REFRESH_TOKEN"] = os.environ["GOOGLE_YOUTUBE_REFRESH_TOKEN"]
-    yt = build("youtube", "v3", credentials=google_apis._creds(), cache_discovery=False)
-    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
-    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
-
-    ids, page = [], None
-    while True:
-        r = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50,
-                                    pageToken=page).execute()
-        ids += [i["contentDetails"]["videoId"] for i in r["items"]]
-        page = r.get("nextPageToken")
-        if not page:
-            break
+    yt = google_apis.youtube_promo()
+    _, ids = google_apis.channel_uploads(yt)
 
     changed = skipped = 0
     for start in range(0, len(ids), 50):
