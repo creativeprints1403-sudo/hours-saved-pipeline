@@ -41,10 +41,11 @@ def _chunks(text: str, start: float, dur: float, max_words: int):
 
 
 def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str = "",
-          burn_captions: bool = False, cfg: dict = None, showcase: Path = None):
+          burn_captions: bool = False, cfg: dict = None, showcase: Path = None, intro=None):
     """Render an animated video from scenes. Returns (chapter starts, total seconds).
 
-    showcase: an AdCut ad (mp4) to play on a phone at the end, with the promo voice line."""
+    showcase: an AdCut ad (mp4) to play on a phone at the end, with the promo voice line.
+    intro: (before, after, tool) for a 3-second before/after hook at the very start."""
     work.mkdir(parents=True, exist_ok=True)
     vertical = size[1] > size[0]
     cfg = cfg or {}
@@ -56,6 +57,12 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
     parts = []  # (kind, payload, start, dur)
     audio, captions, starts, cues = [], [], [], []
     t = 0.0
+    if intro and intro[1] and look == "screen":
+        dur = 3.0
+        audio.append(np.zeros(int(dur * voice.RATE), dtype=np.float32))
+        parts.append(("intro", intro, t, dur, ""))
+        cues += [(0.15, "pop", 0), (0.8, "whoosh", 0), (1.25, "pop", 0)]
+        t += dur
     if hook:
         a = voice.speak(hook, cfg)
         dur = len(a) / voice.RATE
@@ -137,7 +144,9 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
         while k < end:
             gt = k / motion.FPS
             lt = gt - st
-            if kind == "hook":
+            if kind == "intro":
+                img = screen.intro(*payload, size, lt)
+            elif kind == "hook":
                 img = (director.hook(payload, lt) if look == "screen"
                        else motion.hook(payload, size, channel, lt, gt))
             elif kind == "showcase":
@@ -206,7 +215,7 @@ PlayResY: {h}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Montserrat ExtraBold,78,&H0011A3FC,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,6,0,2,60,60,{int(h * 0.12)},1
+Style: Default,Montserrat ExtraBold,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,2,2,60,60,{int(h * 0.12)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -214,5 +223,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     with open(path, "w") as f:
         f.write(head)
         for a, b, text in captions:
-            text = text.upper().replace("\n", " ").replace("{", "(").replace("}", ")")
-            f.write(f"Dialogue: 0,{_ts(a, '.')[1:-1]},{_ts(b, '.')[1:-1]},Default,,0,0,0,,{text}\n")
+            # word by word: the chunk pops in, and the word being spoken turns yellow and grows
+            words = text.upper().replace("\n", " ").replace("{", "(").replace("}", ")").split()
+            total = sum(len(x) for x in words) or 1
+            t0 = a
+            for i, word in enumerate(words):
+                t1 = t0 + (b - a) * len(word) / total
+                pop = r"{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}" if i == 0 else ""
+                line = " ".join(r"{\c&H0011A3FC&\fscx112\fscy112}" + x + r"{\c&H00FFFFFF&\fscx100\fscy100}"
+                                if j == i else x for j, x in enumerate(words))
+                f.write(f"Dialogue: 0,{_ts(t0, '.')[1:-1]},{_ts(t1, '.')[1:-1]},Default,,0,0,0,,{pop}{line}\n")
+                t0 = t1

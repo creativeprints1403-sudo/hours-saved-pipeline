@@ -135,7 +135,9 @@ def make(topic, next_title, cfg, plan_path=None):
 
     print("Rendering long video")
     starts, total = render.build(plan.scenes, out / "video.mp4", work / "long", channel, render.LONG, cfg=cfg,
-                                 showcase=pick(0))
+                                 showcase=pick(0),
+                                 intro=(plan.thumbnail_before, plan.thumbnail_after or plan.thumbnail_words,
+                                        plan.thumbnail_tool))
     thumbnail.make(plan.thumbnail_words, plan.thumbnail_tool, out / "thumbnail.jpg",
                    before=plan.thumbnail_before, after=plan.thumbnail_after)
     items = [{"file": "video.mp4", "title": plan.title, "thumbnail": "thumbnail.jpg", "captions": "video.srt",

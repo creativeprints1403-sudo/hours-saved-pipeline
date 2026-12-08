@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .cards import FONTS, NAVY, WHITE, YELLOW, fit, wrap
 from .motion import FPS, back_out, clamp, ease_out, slots
+from .motion import background as motion_bg
 
 SS = 1.5  # supersampling: the screen is drawn 1.5x the video size
 
@@ -37,6 +38,10 @@ RED_SOFT = (254, 238, 238)
 GREEN = (22, 128, 61)
 SHEET_HEAD = (243, 244, 247)
 SELECT = (26, 115, 232)
+
+HIGHLIGHT = (255, 226, 110)
+COVERS = [((255, 94, 98), (255, 195, 113)), ((67, 97, 238), (76, 201, 240)), ((131, 58, 180), (253, 29, 29)),
+          ((17, 153, 142), (56, 239, 125)), ((252, 70, 107), (63, 94, 251)), ((247, 151, 30), (255, 210, 0))]
 
 AI_NAMES = ("ai", "chatgpt", "claude", "gemini", "copilot", "assistant")
 LABELS = {"warning": "Watch out", "tip": "Tip", "recap": "Recap"}
@@ -225,6 +230,23 @@ class Screen:
         return img
 
 
+@lru_cache(maxsize=16)
+def _cover(seed, w, h):
+    """Bright gradient cover banner for a notes page, coloured by its title."""
+    c1, c2 = COVERS[zlib.crc32(seed.encode()) % len(COVERS)]
+    small = Image.new("RGB", (64, 8))
+    for x in range(64):
+        k = x / 63
+        ImageDraw.Draw(small).line([(x, 0), (x, 8)], fill=tuple(int(c1[j] * (1 - k) + c2[j] * k) for j in range(3)))
+    img = small.resize((w, h), Image.BICUBIC)
+    d = ImageDraw.Draw(img)
+    for i in range(5):  # soft circles for texture
+        r = int(h * (0.6 + 0.25 * i))
+        cx = int(w * (0.15 + 0.2 * i))
+        d.ellipse([cx - r, h // 2 - r, cx + r, h // 2 + r], outline=(255, 255, 255), width=max(1, h // 40))
+    return Image.blend(small.resize((w, h), Image.BICUBIC), img, 0.25)
+
+
 # ---------- app contents: each returns (focus xy, zoom, cursor xy, last click time) ----------
 def _caret(d, x, y, h, u, t, color=TEXT):
     if int(t * 2.2) % 2 == 0:
@@ -253,9 +275,9 @@ def _notes(scr, img, card, label, t, dur):
     width = px1 - px0
     lead = min(0.8, dur * 0.12)
     title = card.kind == "title"
-    y = cy0 + int((70 if title and not v else 46) * u)
-    if title and not v:
-        y = cy0 + int((cy1 - cy0) * 0.22)
+    bh = int((150 if title else 96) * u * (1.2 if v else 1))
+    img.paste(_cover(card.heading, cx1 - (cx0 + side) - 2, bh), (cx0 + side + 1, cy0 + 1))
+    y = cy0 + bh + int((60 if title and not v else 40) * u)
     focus, zoom, cursor, click = None, (1.22 if not v else 1.06), (px1 - 80 * u, cy1 - 120 * u), None
     if label:
         d.text((px0, y), label.upper(), font=ui(17 * u, "semi"), fill=BLUE)
@@ -264,8 +286,14 @@ def _notes(scr, img, card, label, t, dur):
     hf, hl = fit_ui(d, card.heading, "semi", width, 3, int(hsize), int(hsize * 0.6))
     shown = typed(card.heading, 0.05, t, max_time=max(0.3, lead - 0.1)) if not title else card.heading
     rest = shown
-    for line in hl:
+    for n, line in enumerate(hl):
         part, rest = rest[: len(line)], rest[len(line):].lstrip()
+        if n == 0:  # highlighter pen sweeps under the first heading line once it's written
+            p = ease_out((t - (0 if title else lead)) / 0.45)
+            if p > 0:
+                lw = d.textlength(line, font=hf)
+                d.rectangle([px0 - int(8 * u), y + int(hf.size * 0.55), px0 - int(8 * u) + (lw + int(16 * u)) * p,
+                             y + int(hf.size * 1.12)], fill=HIGHLIGHT)
         d.text((px0, y), part, font=hf, fill=TEXT)
         if part and len(part) < len(line):
             focus = (px0 + d.textlength(part, font=hf), y + hf.size / 2)
@@ -775,6 +803,55 @@ class Director:
                 k += 1
             y += int(hf.size * 1.15)
         return img
+
+
+# ---------- opening hook for long videos: the painful "before", crossed out, then the "after" ----------
+def intro(before, after, tool, size, t):
+    w, h = size
+    s = w / 1920 if w > h else w / 1080 * 1.3
+    img = motion_bg(size, t * 3)  # brand navy with drifting warm and blue light
+    d = ImageDraw.Draw(img)
+    margin = int(110 * s)
+    width = w - 2 * margin
+    if tool:
+        a = ease_out(t / 0.3)
+        tf = ui(int(34 * s), "brand")
+        tw = d.textlength(tool.upper(), font=tf)
+        y0 = int(h * 0.16) - int((1 - a) * 30 * s)
+        d.rounded_rectangle([margin, y0, margin + tw + int(50 * s), y0 + int(70 * s)], radius=int(35 * s),
+                            fill=tuple(int(c * a) for c in YELLOW))
+        d.text((margin + int(25 * s), y0 + int(14 * s)), tool.upper(), font=tf, fill=NAVY)
+    bf, bl = fit(d, before.upper(), "bold", width, 2, int(112 * s), int(60 * s)) if before else (None, [])
+    y = int(h * 0.32) if before else int(h * 0.42)
+    a = clamp(back_out((t - 0.15) / 0.35), 0, 1)
+    top = y
+    for line in bl:
+        d.text((margin, y + int((1 - a) * 40 * s)), line, font=bf,
+               fill=tuple(int(c * a + 30 * (1 - a)) for c in (200, 206, 220)))
+        y += int(bf.size * 1.12)
+    strike = ease_out((t - 0.8) / 0.25)
+    if strike > 0:
+        for i, line in enumerate(bl):
+            ly = top + int(bf.size * 1.12) * i + int(bf.size * 0.55)
+            lw = d.textlength(line, font=bf)
+            d.line([(margin - 10 * s, ly + 8 * s), (margin + (lw + 20 * s) * strike, ly - 8 * s)], fill=(235, 64, 52),
+                   width=int(14 * s))
+    y += int(50 * s) if before else 0
+    pa = clamp(back_out((t - (1.25 if before else 0.3)) / 0.35), 0, 1.1)
+    if pa > 0:
+        af, al = fit(d, after.upper(), "bold", width - int(140 * s), 2, int(140 * s), int(70 * s))
+        r = int(48 * s * pa)
+        cx, cy = margin + int(48 * s), y + int(af.size * 0.55)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(34, 197, 94))
+        if pa > 0.7:
+            d.line([(cx - 22 * s, cy), (cx - 6 * s, cy + 18 * s), (cx + 24 * s, cy - 16 * s)], fill=WHITE,
+                   width=int(11 * s))
+        a2 = clamp(pa, 0, 1)
+        for line in al:
+            d.text((margin + int(130 * s), y + int((1 - a2) * 40 * s)), line, font=af,
+                   fill=tuple(int(c * a2 + 30 * (1 - a2)) for c in YELLOW))
+            y += int(af.size * 1.12)
+    return img
 
 
 # ---------- the AdCut showcase: a real AdCut ad playing on a phone ----------
