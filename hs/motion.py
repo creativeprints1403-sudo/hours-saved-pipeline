@@ -401,6 +401,40 @@ def scene(card, size, channel, label, t, dur, gt, progress=None):
     return img
 
 
+def cta(img, size, title, subtitle, t, left):
+    """End-of-video call to action: a card that slides up, with a bouncing arrow pointing down
+    at the description. t: seconds since it appeared; it stays on screen until the end."""
+    w, h = size
+    vertical = h > w
+    s = w / 1920 if not vertical else w / 1080 * 1.3
+    a = ease_out(t / 0.45)
+    if a <= 0:
+        return img
+    d = ImageDraw.Draw(img)
+    margin = int(60 * s)
+    bw = w - 2 * margin if vertical else int(w * 0.5)
+    tf, tl = fit(d, title, "bold", bw - int(60 * s), 2, int(60 * s), int(40 * s))
+    sf = font(int(36 * s), "body")
+    bh = int(len(tl) * tf.size * 1.15 + sf.size * 1.4 + 56 * s)
+    # Shorts: across the top, above the scene text and clear of the captions and YouTube's buttons.
+    # Long videos: bottom right corner, where the left-aligned scene text rarely reaches.
+    x = margin if vertical else w - bw - margin
+    y_end = int(h * 0.04) if vertical else h - bh - int(40 * s)
+    y = y_end + int((1 - a) * 80 * s)
+    d.rounded_rectangle([x, y, x + bw, y + bh], radius=int(28 * s), fill=mix(YELLOW, NAVY, a))
+    ty = y + int(30 * s)
+    for line in tl:
+        d.text((x + int(30 * s), ty), line, font=tf, fill=mix(NAVY, YELLOW, a))
+        ty += int(tf.size * 1.15)
+    d.text((x + int(30 * s), ty + int(6 * s)), subtitle, font=sf, fill=mix(NAVY, YELLOW, a))
+    # arrow under the subtitle's end, bouncing gently
+    ax = x + int(30 * s) + int(d.textlength(subtitle, font=sf)) + int(40 * s)
+    ay = ty + int(6 * s) + int(sf.size * 0.15) + int(abs(math.sin(t * 4)) * 8 * s)
+    r = int(sf.size * 0.45)
+    d.polygon([(ax - r, ay), (ax + r, ay), (ax, ay + int(r * 1.4))], fill=mix(NAVY, YELLOW, a))
+    return img
+
+
 def events(card, dur):
     """(time, kind) sound cues for one scene: 'type' spans and 'pop's."""
     out = []

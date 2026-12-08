@@ -104,6 +104,10 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
            "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out_mp4)]
+    promo = (cfg or {}).get("promo", {})
+    cta_len = 0.0
+    if promo.get("enabled") and promo.get("cta_title"):
+        cta_len = min(float(promo.get("cta_seconds_short" if vertical else "cta_seconds", 10)), total * 0.4)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(round(total * motion.FPS))
     k = 0
@@ -117,6 +121,9 @@ def build(scenes, out_mp4: Path, work: Path, channel: str, size=LONG, hook: str 
             else:
                 img = motion.scene(payload, size, channel, label, lt, dur, gt,
                                    None if vertical else gt / total)
+            if cta_len and gt >= total - cta_len:
+                img = motion.cta(img, size, promo["cta_title"], promo.get("cta_subtitle", ""),
+                                 gt - (total - cta_len), total - gt)
             proc.stdin.write(img.tobytes())
             k += 1
     proc.stdin.close()

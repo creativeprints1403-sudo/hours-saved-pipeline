@@ -16,6 +16,12 @@ You review the videos once a week and approve them. Nothing goes public without 
 
 - **Topics:** edit `topics.csv` on GitHub. Add rows with status `todo`. Change a row back to `todo` to remake it.
 - **Voice, schedule, links:** edit `config.toml`.
+- **AdCut promo:** the `[promo]` section of `config.toml` puts the AdCut pitch at the top of every
+  description, adds a call to action on screen in the last seconds of each video, and writes a comment
+  to pin in `POST-THIS.txt`. YouTube's API can't pin comments, so pinning stays a two-tap job in the app.
+  Set `enabled = false` to turn it off.
+- **Promo on videos already posted:** Actions tab, "Add promo to existing videos". Run it unticked first
+  to see the list, then ticked to apply. Needs the `GOOGLE_YOUTUBE_REFRESH_TOKEN` secret (see the table).
 - **Make a video now:** Actions tab, "Weekly videos", "Run workflow". Type a topic number or leave it empty for the next one.
 - **Fix a script and re-render:** download `plan.json` from the run's files, edit the text, then run locally with
   `python -m hs.run make --topic 3 --plan plan.json`.
@@ -28,6 +34,7 @@ You review the videos once a week and approve them. Nothing goes public without 
 | `GOOGLE_CLIENT_ID` | Google Cloud console, Credentials, OAuth client |
 | `GOOGLE_CLIENT_SECRET` | same place |
 | `GOOGLE_REFRESH_TOKEN` | Google OAuth Playground (see the setup guide) |
+| `GOOGLE_YOUTUBE_REFRESH_TOKEN` | optional: a second OAuth Playground token with only `youtube.force-ssl`, for updating old videos |
 | `ELEVENLABS_API_KEY` | optional, only if `engine = "elevenlabs"` |
 
 ## Run it on your own computer

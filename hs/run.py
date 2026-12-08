@@ -73,6 +73,9 @@ def description(plan, chap, cfg, short=None):
     ch = cfg["channel"]
     parts = []
     links = {k.lower(): v for k, v in cfg.get("affiliate_links", {}).items() if v}
+    promo = cfg.get("promo", {})
+    if promo.get("enabled") and promo.get("description"):
+        parts.append(promo["description"].strip())
     if plan.thumbnail_tool.lower() in links:
         parts.append(f"Try {plan.thumbnail_tool}: {links[plan.thumbnail_tool.lower()]}")
     if short:
@@ -163,6 +166,8 @@ def post_sheet(out, plan, items, cfg=None):
         how = "POSTED FOR YOU by Make (check it in YouTube Studio)" if auto else "POST THIS ONE YOURSELF"
         lines += ["", "=" * 60, f"FILE: {it['file']}  ->  {how}", f"SCHEDULE: {when}", "", "TITLE:", it["title"], "",
                   "DESCRIPTION:", it["description"], "", "TAGS:", ", ".join(it["tags"])]
+        if comment := pinned_comment(cfg):
+            lines += ["", "PINNED COMMENT (after it's posted: comment this, then the three dots, Pin):", comment]
         if it["thumbnail"]:
             lines += ["", f"THUMBNAIL: {it['thumbnail']}"]
         if it["short"]:
@@ -171,6 +176,11 @@ def post_sheet(out, plan, items, cfg=None):
         else:
             lines += ["", "AUDIENCE: No, it's not made for kids.  VISIBILITY: Schedule (or Public)."]
     (out / "POST-THIS.txt").write_text("\n".join(lines) + "\n")
+
+
+def pinned_comment(cfg):
+    promo = (cfg or {}).get("promo", {})
+    return promo.get("pinned_comment", "").strip() if promo.get("enabled") else ""
 
 
 def deliver(out, plan, items, cfg):
@@ -189,12 +199,13 @@ def deliver(out, plan, items, cfg):
         link, ids = google_apis.to_drive(yc["drive_folder"], out.name, files)
         print(f"Saved to Drive: {link}")
         if os.environ.get("MAKE_WEBHOOK_URL"):
-            to_make(out, items, ids, yc)
+            to_make(out, items, ids, cfg)
 
 
-def to_make(out, items, ids, yc):
+def to_make(out, items, ids, cfg):
     """Hand each video to the Make.com scenario, which posts it to YouTube on schedule."""
     import urllib.request
+    yc = cfg["youtube"]
     for it in items:
         mb = (out / it["file"]).stat().st_size / 1e6
         if mb > yc.get("make_max_mb", 5):
@@ -204,7 +215,7 @@ def to_make(out, items, ids, yc):
                 "description": it["description"], "tags": ",".join(it["tags"]),
                 "publish_at": it["publish_at"].strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "thumbnail_id": ids.get(it["thumbnail"], "") if it["thumbnail"] else "",
-                "category_id": yc["category_id"]}
+                "category_id": yc["category_id"], "pinned_comment": pinned_comment(cfg)}
         req = urllib.request.Request(os.environ["MAKE_WEBHOOK_URL"], json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})
         urllib.request.urlopen(req).read()
