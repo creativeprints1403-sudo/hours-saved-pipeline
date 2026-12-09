@@ -1,0 +1,424 @@
+{
+  "title": "Free AI Tools for Office Work: 7 That Save 10 Hours",
+  "title_options": [
+    "Free AI Tools for Office Work: 7 That Save 10 Hours",
+    "7 Free AI Tools for Office Workers (No Paid Plans)",
+    "Best Free AI Tools for Work in 2026: My 7 Picks"
+  ],
+  "thumbnail_words": "7 FREE TOOLS",
+  "thumbnail_tool": "Free AI",
+  "thumbnail_before": "10 hours of busywork a week",
+  "thumbnail_after": "7 free tools do it",
+  "description_intro": "Seven free AI tools that take the busywork out of an office week: emails, long documents, research, meeting notes, slides, proofreading and simple automations. Each one has a free plan, runs in your browser, and every prompt from the video is below.",
+  "prompts_used": [
+    "ChatGPT: Write a polite reply to this email. Say yes to the meeting, suggest Thursday at 2pm instead, and keep it under 80 words. [paste email]",
+    "NotebookLM: What are the three main risks in this report? Quote the page for each.",
+    "Perplexity: What changed in UK holiday pay rules this year? Give me sources.",
+    "Gamma: 8 slides for my team. Goal: agree the new support process. Key points: [3-5 points]. Max 25 words per slide.",
+    "Grammarly: Make this sound more confident and shorter."
+  ],
+  "tags": [
+    "free ai tools",
+    "free ai tools for work",
+    "ai tools for office work",
+    "best free ai tools",
+    "ai productivity tools",
+    "notebooklm",
+    "perplexity ai",
+    "otter ai",
+    "gamma ai",
+    "zapier free plan",
+    "chatgpt free",
+    "save time at work"
+  ],
+  "scenes": [
+    {
+      "voiceover": "Here are seven AI tools that can take around ten hours of busywork off a normal office week, and every one of them has a free plan. No coding, nothing to install on your work laptop, just a browser. I'll show you the exact thing to type for each one.",
+      "card": {
+        "kind": "title",
+        "heading": "7 free AI tools for work",
+        "lines": [
+          "Free plans only",
+          "Around 10 hours back each week"
+        ]
+      },
+      "chapter": "Intro"
+    },
+    {
+      "voiceover": "I picked these with three simple rules. Each tool has a free plan that's actually useful, not just a short trial. It works in a web browser. And it fixes one boring job that most office workers do every single week, like email, reading or meetings. If a tool needed a paid plan to be useful, it didn't make the list.",
+      "card": {
+        "kind": "steps",
+        "heading": "How I picked them",
+        "lines": [
+          "1. A real free plan",
+          "2. Works in your browser",
+          "3. Fixes a weekly chore"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Tool number one is ChatGPT, for email. The free plan is enough for this. Paste in an email you need to answer, then tell it what you want to say in plain words. You decide the answer. It just does the typing and the polite wording. It also helps to paste in one of your own old emails and say: write it in this style. Then the reply sounds like you, not like a robot.",
+      "card": {
+        "kind": "chat",
+        "heading": "1. ChatGPT for email",
+        "lines": [
+          "You: Write a polite reply to this email.",
+          "You: Say yes, suggest Thursday 2pm instead. Under 80 words.",
+          "AI: Hi Sam, thanks for the invite..."
+        ]
+      },
+      "chapter": "1. ChatGPT"
+    },
+    {
+      "voiceover": "The trick is the word limit. Without it, AI writes long, stiff emails nobody wants to read. With a limit, you get something short that sounds like a person. If you answer twenty emails a day, this alone can save you a couple of hours a week.",
+      "card": {
+        "kind": "tip",
+        "heading": "Always add a word limit",
+        "lines": [
+          "\"Under 80 words\"",
+          "Short emails sound human",
+          "Read it before you send"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Tool two is NotebookLM from Google, for long documents. You upload a PDF, a Google Doc or a web page, and then ask it questions. The useful part is that its answers point back to the exact place in your document, so you can check them in seconds. You can upload several files into one notebook, so it can compare them too, like this year's report against last year's.",
+      "card": {
+        "kind": "chat",
+        "heading": "2. NotebookLM for long docs",
+        "lines": [
+          "You: What are the 3 main risks in this report?",
+          "You: Show where each one comes from.",
+          "AI: 1. Supplier delays [source 1]..."
+        ]
+      },
+      "chapter": "2. NotebookLM"
+    },
+    {
+      "voiceover": "Use it for that forty-page report your manager sent, a contract, or meeting packs. Instead of reading every page, you ask for the parts that matter to you and only read those sections properly. It also answers from your documents rather than the whole internet, which keeps it on topic.",
+      "card": {
+        "kind": "steps",
+        "heading": "Good things to upload",
+        "lines": [
+          "Long reports",
+          "Policies and contracts",
+          "Meeting packs and notes"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Tool three is Perplexity, for research. It's like a search engine that writes you a short answer and lists the websites it used, with numbered links. So when you need to look something up for work, you get the summary and the sources in one place, and you can click through to check. Treat it as a fast first step. For anything important, open two or three of the sources and make sure they really say what the summary says. It's still much quicker than starting from a blank search page.",
+      "card": {
+        "kind": "chat",
+        "heading": "3. Perplexity for research",
+        "lines": [
+          "You: What changed in UK holiday pay rules this year?",
+          "You: Give me sources.",
+          "AI: Short answer + [1] [2] [3] links"
+        ]
+      },
+      "chapter": "3. Perplexity"
+    },
+    {
+      "voiceover": "Tool four is Otter, for meetings. It can join your Zoom, Google Meet or Teams call, write down what everyone says, and give you a summary with action items afterwards. The free plan has a limited number of minutes each month, so save it for the meetings where you'd normally take notes. Afterwards you can search the transcript for a word, like a client's name or a deadline, instead of scrolling through a recording.",
+      "card": {
+        "kind": "steps",
+        "heading": "4. Otter for meeting notes",
+        "lines": [
+          "Connect your calendar",
+          "Otter joins and transcribes",
+          "Get a summary + action items",
+          "Free plan: limited minutes"
+        ]
+      },
+      "chapter": "4. Otter"
+    },
+    {
+      "voiceover": "One important thing. Always tell people you're recording, and check that your company allows note-taking tools in meetings. Some workplaces don't. If yours doesn't, you can still type rough notes and ask ChatGPT to turn them into a tidy summary afterwards.",
+      "card": {
+        "kind": "warning",
+        "heading": "Ask before you record",
+        "lines": [
+          "Tell people Otter is on",
+          "Check your company's rules",
+          "Plan B: tidy your own notes"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Tool five is Gamma, for presentations. You describe the deck, it writes an outline, you fix the outline, and it builds designed slides. The free plan comes with a set of AI credits to get started. The secret is to give it your audience, your goal and your key points. Before it builds anything, read the outline and fix the order and the headings. That one minute of editing makes a much bigger difference than picking a nicer theme. Then you can present it, share a link, or download it.",
+      "card": {
+        "kind": "chat",
+        "heading": "5. Gamma for slides",
+        "lines": [
+          "You: 8 slides for my team.",
+          "You: Goal: agree the new process.",
+          "You: Key points: [3-5]. Max 25 words per slide."
+        ]
+      },
+      "chapter": "5. Gamma"
+    },
+    {
+      "voiceover": "Tool six is Grammarly, for anything you write. The free version checks spelling, grammar and clarity as you type in your browser, in email, documents and chat. It also has a few AI rewrites, so you can highlight a clunky paragraph and ask it to sound more confident or shorter. Because it works inside the apps you already use, you don't have to copy and paste anything anywhere.",
+      "card": {
+        "kind": "chat",
+        "heading": "6. Grammarly for writing",
+        "lines": [
+          "Free: spelling, grammar, clarity",
+          "You: Make this sound more confident and shorter.",
+          "AI: Rewritten paragraph"
+        ]
+      },
+      "chapter": "6. Grammarly"
+    },
+    {
+      "voiceover": "Tool seven is Zapier, for the jobs you repeat by hand. It connects your apps so one thing happens automatically after another. A classic example: every time an email arrives with an attachment, save that file to a Google Drive folder. You set it up once, and it runs without you. Start with one small automation like this and see how it feels. When you notice yourself doing the same copy and paste every day, that's a sign it can probably be automated.",
+      "card": {
+        "kind": "code",
+        "heading": "7. Zapier for repeat jobs",
+        "lines": [
+          "When: new Gmail email with attachment",
+          "Then: save the file to Google Drive",
+          "Free plan: limited tasks per month"
+        ]
+      },
+      "chapter": "7. Zapier"
+    },
+    {
+      "voiceover": "So where do ten hours come from? These are rough numbers for a typical office week. Around two hours on email, two on meeting notes, an hour and a half each on reading, slides and repeat jobs, an hour on research, and half an hour on proofreading. Your own numbers will be different.",
+      "card": {
+        "kind": "recap",
+        "heading": "Where 10 hours come from",
+        "lines": [
+          "Email 2h, meetings 2h",
+          "Reading, slides, repeat jobs 1.5h each",
+          "Research 1h, writing 0.5h"
+        ]
+      },
+      "chapter": "The 10 hours"
+    },
+    {
+      "voiceover": "Three tips to get the most out of these. First, don't start all seven at once. Pick the one that fixes your most annoying job and use it for a week. Second, save your best prompts in a note, so you never type them twice. Third, give AI an example of what good looks like. For example, paste in an email you were happy with and say: match this tone.",
+      "card": {
+        "kind": "tip",
+        "heading": "3 tips",
+        "lines": [
+          "1. Start with one tool",
+          "2. Save your best prompts",
+          "3. Show it a good example"
+        ]
+      },
+      "chapter": "Tips"
+    },
+    {
+      "voiceover": "Now the honest part. Free plans have limits, and companies change them often, so you may hit a cap on busy weeks. And AI makes mistakes. It can get facts or numbers wrong while sounding sure. Read everything before it goes to your boss or a client.",
+      "card": {
+        "kind": "warning",
+        "heading": "The limits",
+        "lines": [
+          "Free plans have caps",
+          "Limits change often",
+          "AI can be confidently wrong"
+        ]
+      },
+      "chapter": "Limits"
+    },
+    {
+      "voiceover": "And one rule that matters more than any tool. Don't paste confidential company or customer information into free AI tools unless your company has said it's okay. Remove names, numbers and private details first, or use the tool your workplace has approved.",
+      "card": {
+        "kind": "warning",
+        "heading": "Keep private data out",
+        "lines": [
+          "No customer details",
+          "No confidential numbers",
+          "Use your company's approved tool"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Quick recap. ChatGPT for email. NotebookLM for long documents. Perplexity for research with sources. Otter for meeting notes. Gamma for slides. Grammarly for writing. And Zapier for the jobs you repeat. All seven are linked in the description. Pause the video here if you want to write the list down.",
+      "card": {
+        "kind": "recap",
+        "heading": "The 7 tools",
+        "lines": [
+          "ChatGPT, NotebookLM, Perplexity",
+          "Otter, Gamma",
+          "Grammarly, Zapier"
+        ]
+      },
+      "chapter": "Recap"
+    },
+    {
+      "voiceover": "Next week I'm putting ChatGPT, Claude and Gemini through the same real work tasks, side by side, to see which one is actually best for your job. Subscribe so you don't miss it, and tell me in the comments which boring task you'd hand to AI first.",
+      "card": {
+        "kind": "text",
+        "heading": "Next week",
+        "lines": [
+          "ChatGPT vs Claude vs Gemini",
+          "An honest test for work",
+          "Subscribe so you don't miss it"
+        ]
+      },
+      "chapter": "Next week"
+    }
+  ],
+  "shorts": [
+    {
+      "title": "Read a 40-Page Report in 2 Minutes (Free AI)",
+      "hook": "Your manager sent a 40-page report. You don't have to read all of it.",
+      "scenes": [
+        {
+          "voiceover": "Your manager sent a forty-page report. You don't have to read all of it.",
+          "card": {
+            "kind": "title",
+            "heading": "40 pages? Skip to the point",
+            "lines": [
+              "Free tool: NotebookLM"
+            ]
+          }
+        },
+        {
+          "voiceover": "Upload it to NotebookLM from Google, which is free, and ask for the three main risks.",
+          "card": {
+            "kind": "chat",
+            "heading": "Ask this",
+            "lines": [
+              "You: What are the 3 main risks in this report?",
+              "AI: 1. Supplier delays [source 1]..."
+            ]
+          }
+        },
+        {
+          "voiceover": "Each answer points to where it came from, so click through and read just those parts. Follow for more free tools.",
+          "card": {
+            "kind": "tip",
+            "heading": "Check the sources",
+            "lines": [
+              "Answers point to the page",
+              "Read only what matters"
+            ]
+          }
+        }
+      ],
+      "description": "How to summarise a long PDF report for free with Google NotebookLM and check every answer against the original pages.",
+      "tags": [
+        "notebooklm",
+        "summarize pdf with ai",
+        "free ai tools",
+        "read reports faster",
+        "google notebooklm tutorial"
+      ]
+    },
+    {
+      "title": "The Free AI Search That Shows Its Sources",
+      "hook": "Stop opening ten tabs to research one question.",
+      "scenes": [
+        {
+          "voiceover": "Stop opening ten tabs to research one question for work.",
+          "card": {
+            "kind": "warning",
+            "heading": "10 tabs, 30 minutes",
+            "lines": [
+              "Search, click, skim, repeat"
+            ]
+          }
+        },
+        {
+          "voiceover": "Ask Perplexity instead. It writes a short answer and lists the websites it used, with numbered links.",
+          "card": {
+            "kind": "chat",
+            "heading": "Try Perplexity",
+            "lines": [
+              "You: What changed in UK holiday pay rules this year?",
+              "AI: Short answer + [1] [2] [3]"
+            ]
+          }
+        },
+        {
+          "voiceover": "Click the links to check anything important before you use it. Free plan, works in your browser. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "Answer + sources",
+            "lines": [
+              "Click to double-check",
+              "Free in your browser"
+            ]
+          }
+        }
+      ],
+      "description": "Use Perplexity's free plan to research a work question in one search and get the source links to check the answer.",
+      "tags": [
+        "perplexity ai",
+        "ai research tool",
+        "free ai search",
+        "research faster",
+        "ai with sources"
+      ]
+    },
+    {
+      "title": "Don't Paste This Into Free AI Tools",
+      "hook": "This one mistake with free AI tools could get you in trouble at work.",
+      "scenes": [
+        {
+          "voiceover": "This one mistake with free AI tools could get you in trouble at work.",
+          "card": {
+            "kind": "warning",
+            "heading": "The big mistake",
+            "lines": [
+              "Pasting private work data",
+              "into free AI tools"
+            ]
+          }
+        },
+        {
+          "voiceover": "Don't paste customer details, salaries or confidential numbers into a free chatbot unless your company says it's okay.",
+          "card": {
+            "kind": "steps",
+            "heading": "Keep these out",
+            "lines": [
+              "Customer names and emails",
+              "Salaries and contracts",
+              "Confidential figures"
+            ]
+          }
+        },
+        {
+          "voiceover": "Swap real names for placeholders, or use the AI tool your workplace has approved. Follow for more safe AI tips.",
+          "card": {
+            "kind": "tip",
+            "heading": "Do this instead",
+            "lines": [
+              "Use [Client] placeholders",
+              "Or your company's approved tool"
+            ]
+          }
+        }
+      ],
+      "description": "What not to paste into ChatGPT and other free AI tools at work, and two simple ways to use AI without sharing private data.",
+      "tags": [
+        "ai at work",
+        "chatgpt privacy",
+        "ai safety tips",
+        "free ai tools",
+        "data privacy at work"
+      ]
+    }
+  ],
+  "fact_check": [
+    "Every tool still has a usable free plan today: ChatGPT, NotebookLM, Perplexity, Otter, Gamma, Grammarly, Zapier",
+    "NotebookLM accepts PDFs, Google Docs and web pages as sources and its answers include citations back to the source; one notebook can hold several sources at once",
+    "Perplexity's free plan gives answers with numbered source links",
+    "Otter can join Zoom, Google Meet and Microsoft Teams calls, and gives summaries and action items; the free plan has a monthly minutes limit (check the current limit); transcripts are searchable by keyword",
+    "Gamma's free plan includes a starting set of AI credits; you can edit the outline before slides are built, then present, share a link, or download",
+    "Grammarly's free version checks spelling, grammar and clarity in the browser and includes a limited number of AI rewrite prompts",
+    "Zapier's free plan has a monthly task limit and supports a Gmail attachment to Google Drive automation",
+    "The 10-hours breakdown is a rough estimate for a typical office week, presented as such; keep the thumbnail and title framing honest",
+    "The UK holiday pay example is only a sample question; the video doesn't state any answer to it",
+    "The description should link all seven tools as the recap promises"
+  ]
+}
