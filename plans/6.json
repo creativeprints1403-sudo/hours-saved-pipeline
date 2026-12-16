@@ -1,0 +1,421 @@
+{
+  "title": "ChatGPT vs Claude vs Gemini for Work: 4-Task Test",
+  "title_options": [
+    "ChatGPT vs Claude vs Gemini for Work: 4-Task Test",
+    "ChatGPT vs Claude vs Gemini: Which Is Best for Your Job?",
+    "Which AI Is Best for Office Work? A 10-Minute Test"
+  ],
+  "thumbnail_words": "WHICH ONE?",
+  "thumbnail_tool": "AI Test",
+  "thumbnail_before": "Paying for 3 AI tools",
+  "thumbnail_after": "1 tool that fits your job",
+  "description_intro": "A simple 10-minute test to choose between ChatGPT, Claude and Gemini for work, using four real tasks: an email, a long document, a spreadsheet formula and a weekly plan. Copy the four prompts below, run them in all three free plans, and score the answers.",
+  "prompts_used": [
+    "Email: Reply to this email in under 80 words. Say yes, ask to move it to Friday. Friendly but direct. [paste email]",
+    "Long document: Summarise this in 5 bullet points. List anything that needs action from me. Say which section each point is from.",
+    "Formula: Column A has dates, column C has sales. Write a formula for the total sales in March only, and say if it works in Excel, Google Sheets or both.",
+    "Planning: Here's everything on my plate this week. Sort it into must do today / this week / can wait, with one short reason for each. [paste list]"
+  ],
+  "tags": [
+    "chatgpt vs claude vs gemini",
+    "chatgpt vs claude",
+    "chatgpt vs gemini",
+    "best ai for work",
+    "which ai should i use",
+    "ai comparison",
+    "claude ai",
+    "google gemini",
+    "chatgpt for work",
+    "free ai tools",
+    "ai for office work",
+    "ai productivity"
+  ],
+  "scenes": [
+    {
+      "voiceover": "ChatGPT, Claude and Gemini all have free plans, and they all claim to be the best. So instead of reading reviews, here's a simple test you can run in ten minutes with four real work tasks. By the end, you'll know which one fits your job, and you won't need to pay for all three.",
+      "card": {
+        "kind": "title",
+        "heading": "ChatGPT vs Claude vs Gemini",
+        "lines": [
+          "4 real work tasks",
+          "Same prompt in all three",
+          "Pick one in 10 minutes"
+        ]
+      },
+      "chapter": "Intro"
+    },
+    {
+      "voiceover": "Why not just read a ranking online? Because these tools update every few months, so last month's winner can change. And the best tool for a programmer isn't always the best tool for someone answering emails and writing reports all day. Your own tasks are the only test that really counts, and it costs nothing to run.",
+      "card": {
+        "kind": "text",
+        "heading": "Why test it yourself?",
+        "lines": [
+          "Rankings go out of date fast",
+          "Your tasks are different",
+          "Free to run"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "The rules are simple. Open all three in separate browser tabs. Use the free versions, so the test is fair. Paste the exact same prompt into each one, word for word. Don't help any of them with follow-up questions on the first try. Then score each answer from one to five on one question: could I send this with only small edits?",
+      "card": {
+        "kind": "steps",
+        "heading": "The rules",
+        "lines": [
+          "1. Free plans, three tabs",
+          "2. Same prompt, word for word",
+          "3. No follow-ups first time",
+          "4. Score 1-5: could I send it?"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Task one is the email test. Paste in a real email you need to answer, with names and private details swapped for placeholders. Then ask each one to reply in under eighty words with a clear yes or no. Look at three things: did it keep to the word limit, does it sound like a person, and did it get the facts from the email right.",
+      "card": {
+        "kind": "chat",
+        "heading": "Task 1: the email",
+        "lines": [
+          "You: Reply to this email in under 80 words.",
+          "You: Say yes, ask to move it to Friday.",
+          "You: Friendly but direct. [paste email]"
+        ]
+      },
+      "chapter": "1. Email"
+    },
+    {
+      "voiceover": "In my experience, all three handle a short email well, so this task usually comes down to tone. Some answers come out a bit formal, others a bit chatty. Pick the one that sounds closest to how you already write. If none of them do, paste in one of your old emails and add: match this style.",
+      "card": {
+        "kind": "tip",
+        "heading": "What to look for",
+        "lines": [
+          "Kept to 80 words?",
+          "Sounds like you?",
+          "Facts from the email right?"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Task two is the long document test. Take a long report or policy, ten pages or more, that isn't confidential. Upload the same file to each one, and ask for the five most important points, plus anything that needs action from you. Then open the document yourself and check two of the points. This shows you which one actually reads the whole file and which one guesses.",
+      "card": {
+        "kind": "chat",
+        "heading": "Task 2: the long document",
+        "lines": [
+          "You: Summarise this in 5 bullet points.",
+          "You: List anything that needs action from me.",
+          "You: Say which section each point is from."
+        ]
+      },
+      "chapter": "2. Long documents"
+    },
+    {
+      "voiceover": "Asking it to name the section for each point is the key part. It makes the answer easy to check. Claude has a reputation for handling long documents and keeping a natural writing style, but all three accept file uploads, and free plans limit how much you can upload, so your own result is what counts.",
+      "card": {
+        "kind": "tip",
+        "heading": "Make it checkable",
+        "lines": [
+          "Ask where each point came from",
+          "Check two points yourself",
+          "Free plans limit uploads"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Task three is the spreadsheet test. Describe a small table in words, and ask for a formula. For example: column A has dates, column C has sales, and I want the total for March only. A good answer gives you the formula, explains it in plain English, and mentions whether it works in Excel, Google Sheets, or both.",
+      "card": {
+        "kind": "code",
+        "heading": "Task 3: the formula",
+        "lines": [
+          "You: A = dates, C = sales. Total for March?",
+          "=SUMIFS(C:C,A:A,\">=\"&DATE(2026,3,1),",
+          "A:A,\"<\"&DATE(2026,4,1))"
+        ]
+      },
+      "chapter": "3. Spreadsheets"
+    },
+    {
+      "voiceover": "Don't just trust the formula. Paste each answer into a copy of your sheet and see which one actually gives the right number. This is where small differences show up, like how each one handles dates. The winner here is simply the one that worked first time.",
+      "card": {
+        "kind": "warning",
+        "heading": "Test it in your sheet",
+        "lines": [
+          "Use a copy, not the real file",
+          "Check the number by hand",
+          "Winner = worked first time"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Task four is the planning test. Give each one a messy list of everything on your plate this week, and ask it to sort the list into must do today, this week, and can wait, with a short reason for each. This shows which one asks sensible questions and which one just reshuffles your list.",
+      "card": {
+        "kind": "chat",
+        "heading": "Task 4: plan my week",
+        "lines": [
+          "You: Here's everything on my plate this week.",
+          "You: Sort into today / this week / can wait.",
+          "You: One short reason for each."
+        ]
+      },
+      "chapter": "4. Planning"
+    },
+    {
+      "voiceover": "Now add up the scores. Most people find that one tool wins on the tasks they do most often, and that's the one to use. You don't need the overall winner. You need the winner for your job. Someone who lives in email and documents may pick differently from someone who lives in spreadsheets.",
+      "card": {
+        "kind": "recap",
+        "heading": "Add up your scores",
+        "lines": [
+          "Email: _ / 5",
+          "Long doc: _ / 5",
+          "Formula: _ / 5",
+          "Planning: _ / 5"
+        ]
+      },
+      "chapter": "Results"
+    },
+    {
+      "voiceover": "One more thing to watch while you test: how each one handles being told it's wrong. Point out a mistake in one answer and see what happens. A good assistant fixes the specific problem. A weaker one rewrites everything or apologises and repeats the same mistake. You'll do a lot of back and forth at work, so this matters more than the first answer.",
+      "card": {
+        "kind": "tip",
+        "heading": "Bonus: correct it",
+        "lines": [
+          "Point out one mistake",
+          "Does it fix just that?",
+          "Or repeat the same error?"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "There are also a few differences that don't show up in a quick test. ChatGPT has the widest set of extras, like voice chats and image making. Gemini is made by Google and connects to Google apps like Gmail and Docs, with some of that on paid or work plans. Claude is popular for writing and for working through long documents. If you already live in one of these, that's a point in its favour.",
+      "card": {
+        "kind": "steps",
+        "heading": "Beyond the test",
+        "lines": [
+          "ChatGPT: widest set of extras",
+          "Gemini: connects to Google apps",
+          "Claude: writing and long documents"
+        ]
+      },
+      "chapter": "Other differences"
+    },
+    {
+      "voiceover": "Three tips to make the test worth it. First, use your real work, not made-up examples, because that's what you'll use it for. Second, save the prompts in a note, so you can rerun the test in a few months, since these tools change fast. Third, check what your company allows. Some workplaces approve only one AI tool, and then the choice is made for you.",
+      "card": {
+        "kind": "tip",
+        "heading": "3 tips",
+        "lines": [
+          "1. Use your real work",
+          "2. Rerun it every few months",
+          "3. Check your company's approved tool"
+        ]
+      },
+      "chapter": "Tips"
+    },
+    {
+      "voiceover": "Now the honest part. Free plans have usage limits, and when you hit one, you may be switched to a smaller model or asked to wait. All three can sound confident and still be wrong, especially with numbers and facts. And never paste customer details or confidential figures into a free plan unless your company says it's okay.",
+      "card": {
+        "kind": "warning",
+        "heading": "The limits",
+        "lines": [
+          "Free plans have caps",
+          "All three can be confidently wrong",
+          "Keep private data out"
+        ]
+      },
+      "chapter": "Limits"
+    },
+    {
+      "voiceover": "Should you pay? Only once you hit the free limits every week on the tool you've picked. One paid plan you use daily beats three you barely touch. Most people never need more than one.",
+      "card": {
+        "kind": "text",
+        "heading": "Should you pay?",
+        "lines": [
+          "Only if you hit limits weekly",
+          "One paid plan, not three",
+          "Pick the one you use daily"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Quick recap. Open all three side by side. Give them the same four tasks: an email, a long document, a formula, and your week's plan. Score each answer on one question: could I use this with small edits? Then stick with the winner for your work. All four prompts are in the description, so you can copy them.",
+      "card": {
+        "kind": "recap",
+        "heading": "Recap",
+        "lines": [
+          "Same prompt in all three",
+          "Email, document, formula, plan",
+          "Score it, pick one, stick with it"
+        ]
+      },
+      "chapter": "Recap"
+    },
+    {
+      "voiceover": "Next week: how to summarise a fifty-page PDF in about a minute with NotebookLM and ChatGPT, and how to check that the summary is actually right. Subscribe so you don't miss it, and tell me in the comments which of the three won for you.",
+      "card": {
+        "kind": "text",
+        "heading": "Next week",
+        "lines": [
+          "Summarise a 50-page PDF",
+          "In about 60 seconds",
+          "Subscribe so you don't miss it"
+        ]
+      },
+      "chapter": "Next week"
+    }
+  ],
+  "shorts": [
+    {
+      "title": "ChatGPT vs Claude vs Gemini: The 10-Minute Test",
+      "hook": "Stop asking which AI is best. Test it on your own work.",
+      "scenes": [
+        {
+          "voiceover": "Stop asking which AI is best. Test it on your own work in ten minutes.",
+          "card": {
+            "kind": "title",
+            "heading": "Which AI is best for you?",
+            "lines": [
+              "ChatGPT, Claude, Gemini"
+            ]
+          }
+        },
+        {
+          "voiceover": "Open all three free versions, paste the same prompt into each, and don't help them.",
+          "card": {
+            "kind": "steps",
+            "heading": "The test",
+            "lines": [
+              "Same prompt, three tabs",
+              "No follow-ups"
+            ]
+          }
+        },
+        {
+          "voiceover": "Score every answer from one to five: could I send this with small edits? The highest score wins for your job. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "Score it",
+            "lines": [
+              "Could I send it?",
+              "Winner = best for your job"
+            ]
+          }
+        }
+      ],
+      "description": "A simple way to choose between ChatGPT, Claude and Gemini for work: give all three the same prompt and score the answers.",
+      "tags": [
+        "chatgpt vs claude vs gemini",
+        "best ai for work",
+        "which ai should i use",
+        "ai comparison",
+        "free ai tools"
+      ]
+    },
+    {
+      "title": "Which AI Writes the Right Excel Formula?",
+      "hook": "Three AIs, one formula, only one number is right.",
+      "scenes": [
+        {
+          "voiceover": "Ask three AIs for the same Excel formula and you might get three different answers.",
+          "card": {
+            "kind": "warning",
+            "heading": "Same question, 3 answers",
+            "lines": [
+              "ChatGPT, Claude, Gemini"
+            ]
+          }
+        },
+        {
+          "voiceover": "Describe your columns in plain words, like: column A is dates, column C is sales, give me March's total.",
+          "card": {
+            "kind": "chat",
+            "heading": "Ask this",
+            "lines": [
+              "You: A = dates, C = sales.",
+              "You: Total for March only?"
+            ]
+          }
+        },
+        {
+          "voiceover": "Then paste each formula into a copy of your sheet. The one that gives the right number first time wins. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "Test, don't trust",
+            "lines": [
+              "Use a copy of the sheet",
+              "Check the number by hand"
+            ]
+          }
+        }
+      ],
+      "description": "How to check which AI chatbot gives a working Excel or Google Sheets formula: test each answer in a copy of your sheet.",
+      "tags": [
+        "chatgpt excel formula",
+        "ai excel formulas",
+        "sumifs dates",
+        "claude vs chatgpt",
+        "google sheets ai"
+      ]
+    },
+    {
+      "title": "Don't Pay for 3 AI Subscriptions",
+      "hook": "Paying for ChatGPT, Claude and Gemini? You probably need one.",
+      "scenes": [
+        {
+          "voiceover": "Paying for ChatGPT, Claude and Gemini? Most people only need one.",
+          "card": {
+            "kind": "warning",
+            "heading": "3 subscriptions?",
+            "lines": [
+              "You probably need one"
+            ]
+          }
+        },
+        {
+          "voiceover": "Use the free plans first. Pick the one that does your most common task best.",
+          "card": {
+            "kind": "steps",
+            "heading": "Do this first",
+            "lines": [
+              "Try all three free",
+              "Pick your daily tool"
+            ]
+          }
+        },
+        {
+          "voiceover": "Only pay when you hit its free limits every week. One plan you use daily beats three you barely touch. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "When to pay",
+            "lines": [
+              "Hitting limits weekly?",
+              "Then pay for one"
+            ]
+          }
+        }
+      ],
+      "description": "When it's worth paying for an AI subscription, and why one paid plan you use every day beats paying for ChatGPT, Claude and Gemini.",
+      "tags": [
+        "chatgpt plus worth it",
+        "ai subscription",
+        "claude pro",
+        "gemini advanced",
+        "save money ai tools"
+      ]
+    }
+  ],
+  "fact_check": [
+    "The video does NOT claim a single overall winner or specific test results; it teaches viewers to run the test. Keep the title and thumbnail framed that way (no 'X wins' claims).",
+    "ChatGPT, Claude and Gemini all still have free plans and all accept file uploads (e.g. PDF) on the free plan; free plans limit usage/uploads",
+    "When free usage limits are hit, the tools may switch to a smaller model or ask you to wait (behaviour varies by tool; wording kept general)",
+    "ChatGPT offers voice conversations and image generation (check these are on the free plan or word it as 'extras')",
+    "Gemini connects to Google apps like Gmail and Docs, with some of those features on paid Google One / Workspace plans",
+    "Claude's 'reputation for long documents and natural writing' is a general opinion, presented as such",
+    "The SUMIFS formula on the card works in both Excel and Google Sheets: =SUMIFS(C:C,A:A,\">=\"&DATE(2026,3,1),A:A,\"<\"&DATE(2026,4,1))",
+    "The description should include all four prompts as the recap promises"
+  ]
+}
