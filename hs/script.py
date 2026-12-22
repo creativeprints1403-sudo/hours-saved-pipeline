@@ -57,10 +57,17 @@ Tools: {tools}
 Audience: busy office workers in the US and UK, not technical.
 Next week's topic (name it in the call to subscribe): {next_topic}
 
-The video has no screen recording: the viewer sees one designed card per scene (a heading
-and 2-5 short lines) while an AI voice reads the narration. So make every card carry the
-real substance: the exact prompt to type (kind=chat, "You:" / "AI:" lines), the exact
-formula or setting (kind=code), numbered steps (kind=steps), a tip or a warning.
+Each scene is shown as a screen recording while an AI voice reads the narration, so make
+every card carry the real substance, written as it would appear on screen:
+- kind=chat plays in an AI chat app: each "You:" line is typed into the message box and sent,
+  each "AI:" line streams in as the answer. Use the exact prompt and a short, realistic reply.
+- kind=code plays in a spreadsheet when its lines are formulas (start with "="): each formula
+  is typed into a cell and shows a result; other lines appear as comments beside it. Keep a
+  formula on one line. Lines that are settings or commands appear in a notes page instead.
+  The sheet's columns are A Date, B Salesperson, C Region, D Product, E Amount, so prefer
+  formulas that fit them.
+- kind=steps / recap: a checklist typed into a notes page and ticked off; tip / warning: a
+  highlighted callout; title: the page title. Keep these lines short (under 8 words).
 
 Structure: open with the result in the first 15 seconds (kind=title for scene 1), then 4 to
 6 numbered steps, 3 tips, one honest warning about limits, a recap, and the call to
