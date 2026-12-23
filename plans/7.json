@@ -1,0 +1,427 @@
+{
+  "title": "Summarize a 50-Page PDF in 60 Seconds With NotebookLM",
+  "title_options": [
+    "Summarize a 50-Page PDF in 60 Seconds With NotebookLM",
+    "How to Summarize a Long PDF With AI (Free)",
+    "NotebookLM vs ChatGPT: Summarize a PDF and Check It"
+  ],
+  "thumbnail_words": "50 PAGES, 1 MINUTE",
+  "thumbnail_tool": "NotebookLM",
+  "thumbnail_before": "Reading 50 pages",
+  "thumbnail_after": "7 key points + sources",
+  "description_intro": "How to summarize a long PDF in about a minute with NotebookLM (free) and ChatGPT, and how to check every point against the original. You'll also turn the summary into an email for your team; all prompts are below.",
+  "prompts_used": [
+    "Summarize this document in 7 bullet points for a busy reader. For each point, say which section or page it comes from.",
+    "List every deadline, number and action this document asks of me. Put them in a table: what, who, when.",
+    "Explain the section on [topic] in plain English, as if I just joined the company.",
+    "I've attached a PDF. Summarize it in 7 bullet points. For each point, quote the sentence it is based on.",
+    "What important questions does this document leave unanswered?",
+    "Turn these points into a short email to my team: 3 key changes and what each person needs to do."
+  ],
+  "tags": [
+    "summarize pdf",
+    "summarize pdf with ai",
+    "notebooklm",
+    "notebooklm tutorial",
+    "chatgpt pdf",
+    "ai pdf summary",
+    "how to summarize a long document",
+    "google notebooklm",
+    "ai for work",
+    "chatgpt for work",
+    "free ai tools",
+    "ai productivity"
+  ],
+  "scenes": [
+    {
+      "voiceover": "Fifty pages of reading, done in about a minute. Upload a PDF to a free AI tool, ask one good question, and you get the seven points that matter, each one linked back to the page it came from. Here's exactly how to do it with NotebookLM and ChatGPT, and how to check the summary is actually right.",
+      "card": {
+        "kind": "title",
+        "heading": "Summarize a 50-Page PDF",
+        "lines": [
+          "Reports, policies, contracts",
+          "7 key points in about a minute",
+          "Every point linked to its source"
+        ]
+      },
+      "chapter": "Intro"
+    },
+    {
+      "voiceover": "We'll use two tools. NotebookLM is a free tool from Google that answers only from the files you give it, and it shows where each answer came from. ChatGPT is better at turning that summary into something you can send, like an email. You can use either one on its own, but together they work really well. And both have free plans, so this whole video costs you nothing to try.",
+      "card": {
+        "kind": "text",
+        "heading": "Two tools, two jobs",
+        "lines": [
+          "NotebookLM: answers from your file",
+          "Shows where each answer came from",
+          "ChatGPT: rewrites it for sending"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Step one. Go to notebooklm dot google dot com and sign in with your Google account. Click to create a new notebook. A notebook is just a folder for one project, so you might have one called Q3 report, and another called new HR policy. Keeping one topic per notebook stops answers from mixing up different documents.",
+      "card": {
+        "kind": "steps",
+        "heading": "Step 1: Open NotebookLM",
+        "lines": [
+          "1. Go to notebooklm.google.com",
+          "2. Sign in with Google",
+          "3. Create a new notebook"
+        ]
+      },
+      "chapter": "1. Open NotebookLM"
+    },
+    {
+      "voiceover": "Step two. Add your PDF as a source. You can upload it from your computer, or pick a file from Google Drive. It takes a few seconds to read. NotebookLM also takes other sources, like Google Docs, website links and pasted text, so you can add the whole pile and ask questions across all of it.",
+      "card": {
+        "kind": "steps",
+        "heading": "Step 2: Add your PDF",
+        "lines": [
+          "1. Click to add a source",
+          "2. Upload the PDF or pick from Drive",
+          "3. Wait a few seconds",
+          "Works with Docs and links too"
+        ]
+      },
+      "chapter": "2. Add the PDF"
+    },
+    {
+      "voiceover": "Step three. Ask for the summary. Don't just type summarize this. Tell it how many points you want, who it's for, and ask where each point comes from. A specific question gets you a summary you can actually use. Seven points is a good number: short enough to read in a minute, long enough that nothing big gets left out. If it's for your manager, say so, and it will focus on decisions and risks.",
+      "card": {
+        "kind": "chat",
+        "heading": "Step 3: Ask for the summary",
+        "lines": [
+          "You: Summarize this document in 7 bullet points",
+          "You: for a busy reader.",
+          "You: Say which section or page each point is from."
+        ]
+      },
+      "chapter": "3. Get the summary"
+    },
+    {
+      "voiceover": "Here's the part that makes NotebookLM so useful. Its answers come with small numbers next to each point. Those are citations. Click one, and it shows you the exact passage in your PDF that the point is based on. So checking a summary takes seconds, not another hour of reading.",
+      "card": {
+        "kind": "tip",
+        "heading": "Click the little numbers",
+        "lines": [
+          "Each number is a citation",
+          "Click it to see the passage",
+          "Checking takes seconds"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Step four. Ask the questions you actually care about. The most useful one is: what does this document need from me? Ask for every deadline, number and action in a simple table. This is how you find the one date buried on page thirty-seven. You can keep going, too. Ask, what changed compared to last year, or, what are the risks, and each answer comes with its own sources.",
+      "card": {
+        "kind": "chat",
+        "heading": "Step 4: Ask what matters",
+        "lines": [
+          "You: List every deadline, number and action",
+          "You: this document asks of me.",
+          "You: Table: what, who, when."
+        ]
+      },
+      "chapter": "4. Ask follow-ups"
+    },
+    {
+      "voiceover": "Stuck on jargon? Ask it to explain like you're new to the topic. Something like: explain the section on data retention in plain English, as if I just joined the company. You get a clear explanation, with a citation back to the original wording, so you can see exactly what the document says.",
+      "card": {
+        "kind": "chat",
+        "heading": "Bonus: explain the jargon",
+        "lines": [
+          "You: Explain the section on data retention",
+          "You: in plain English, as if I just",
+          "You: joined the company."
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Step five, the ChatGPT way. If you'd rather stay in ChatGPT, click the plus or paperclip button in the chat box and attach your PDF. Then ask for seven bullet points, and this time ask it to quote the sentence each point is based on. Quotes are your way to check its work, so don't skip that part.",
+      "card": {
+        "kind": "chat",
+        "heading": "Step 5: Or use ChatGPT",
+        "lines": [
+          "You: I've attached a PDF.",
+          "You: Summarize it in 7 bullet points.",
+          "You: For each point, quote the sentence",
+          "it is based on."
+        ]
+      },
+      "chapter": "5. The ChatGPT way"
+    },
+    {
+      "voiceover": "Step six. Turn the summary into something useful. Copy the key points into ChatGPT and ask for a short email to your team, with the three biggest changes and what each person needs to do. Now you've gone from a fifty-page PDF to a message you can send, in a few minutes. If the tone isn't right, just say, make it shorter, or, make it friendlier, and it will rewrite it.",
+      "card": {
+        "kind": "chat",
+        "heading": "Step 6: Turn it into an email",
+        "lines": [
+          "You: Turn these points into a short email",
+          "You: to my team: 3 key changes and",
+          "You: what each person needs to do."
+        ]
+      },
+      "chapter": "6. Make it useful"
+    },
+    {
+      "voiceover": "Before you send anything, do a two-minute check. Pick the two points that matter most. Click the citation, or find the quote in the PDF. Then check every number and date against the original, because numbers are where AI summaries most often go wrong.",
+      "card": {
+        "kind": "steps",
+        "heading": "The 2-minute check",
+        "lines": [
+          "1. Pick the 2 most important points",
+          "2. Click the citation or find the quote",
+          "3. Check every number and date"
+        ]
+      },
+      "chapter": "Check it"
+    },
+    {
+      "voiceover": "Three tips. First, ask what's missing. A question like, what important questions does this document leave unanswered, often finds the gaps a normal summary skips. It's a great way to prepare questions before a meeting about the document.",
+      "card": {
+        "kind": "chat",
+        "heading": "Tip 1: Ask what's missing",
+        "lines": [
+          "You: What important questions does",
+          "You: this document leave unanswered?"
+        ]
+      },
+      "chapter": "Tips"
+    },
+    {
+      "voiceover": "Second, if a PDF is a scan or a photo of paper, the tool may not read it well. If the summary looks thin or strange, try a clearer copy, or one where you can select the text. Third, for really long files, ask about one chapter at a time. You'll get more detail than one summary of everything.",
+      "card": {
+        "kind": "tip",
+        "heading": "Tips 2 and 3",
+        "lines": [
+          "Scanned PDFs may read badly",
+          "Use a copy with selectable text",
+          "Huge file? One chapter at a time"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "A bonus in NotebookLM: Audio Overview. It turns your sources into a short spoken conversation between two AI hosts. It's handy if you'd rather listen to a report on your commute than read it. It can take a few minutes to make, so start it, then come back.",
+      "card": {
+        "kind": "tip",
+        "heading": "Bonus: listen instead",
+        "lines": [
+          "Audio Overview in NotebookLM",
+          "Your PDF as a short podcast",
+          "Good for the commute"
+        ]
+      },
+      "chapter": ""
+    },
+    {
+      "voiceover": "Now the honest part. A summary is a shortcut, not a replacement for the document. These tools can miss things, especially tables, charts and small print, and they can sound sure while being wrong. For contracts, legal or money decisions, read the important sections yourself. And don't upload confidential files unless your company allows it.",
+      "card": {
+        "kind": "warning",
+        "heading": "Where it goes wrong",
+        "lines": [
+          "Can miss tables, charts, small print",
+          "Can sound sure and still be wrong",
+          "Contracts and money: read it yourself",
+          "Confidential files: check the rules"
+        ]
+      },
+      "chapter": "Limits"
+    },
+    {
+      "voiceover": "So which one should you use? NotebookLM is best when you need to check every point, or when you have several documents to ask about together. ChatGPT is best when you want to rewrite the result into an email, slides or a to-do list. Many people use both, one after the other.",
+      "card": {
+        "kind": "text",
+        "heading": "Which one to use?",
+        "lines": [
+          "Checking or many files: NotebookLM",
+          "Rewriting into an email: ChatGPT",
+          "Both together: best of both"
+        ]
+      },
+      "chapter": "Which to use"
+    },
+    {
+      "voiceover": "Quick recap. Make a NotebookLM notebook and add your PDF. Ask for seven points with sources. Ask what the document needs from you. Do the two-minute check on numbers and dates. Then turn it into an email with ChatGPT. All the prompts are in the description, ready to copy.",
+      "card": {
+        "kind": "recap",
+        "heading": "Recap",
+        "lines": [
+          "1. New notebook, add the PDF",
+          "2. 7 points with sources",
+          "3. Ask what it needs from you",
+          "4. 2-minute check",
+          "5. Email it with ChatGPT"
+        ]
+      },
+      "chapter": "Recap"
+    },
+    {
+      "voiceover": "Next week: how to build a personal dashboard in Notion with AI, so your tasks, notes and goals live on one page. Subscribe so you don't miss it, and tell me in the comments what the longest document you've had to read at work was.",
+      "card": {
+        "kind": "text",
+        "heading": "Next week",
+        "lines": [
+          "A personal dashboard in Notion",
+          "Built with Notion AI",
+          "Subscribe so you don't miss it"
+        ]
+      },
+      "chapter": "Next week"
+    }
+  ],
+  "shorts": [
+    {
+      "title": "Check Any AI Summary in Seconds (NotebookLM)",
+      "hook": "AI summaries can be wrong. Here's how to check one in seconds.",
+      "scenes": [
+        {
+          "voiceover": "AI summaries can be wrong. Here's how to check one in seconds.",
+          "card": {
+            "kind": "warning",
+            "heading": "Is the summary right?",
+            "lines": [
+              "Don't just trust it"
+            ]
+          }
+        },
+        {
+          "voiceover": "Upload your PDF to NotebookLM, Google's free tool, and ask for a summary. Each point has a small number next to it.",
+          "card": {
+            "kind": "steps",
+            "heading": "NotebookLM",
+            "lines": [
+              "Upload the PDF",
+              "Ask for a summary"
+            ]
+          }
+        },
+        {
+          "voiceover": "Click the number, and it shows the exact passage in your PDF. If the passage doesn't say it, don't use it. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "Click the numbers",
+            "lines": [
+              "See the exact passage",
+              "No passage? Don't use it"
+            ]
+          }
+        }
+      ],
+      "description": "How to check an AI summary of a PDF: NotebookLM shows citations you can click to see the exact passage each point came from.",
+      "tags": [
+        "notebooklm",
+        "notebooklm tutorial",
+        "summarize pdf with ai",
+        "ai summary accuracy",
+        "notebooklm citations"
+      ]
+    },
+    {
+      "title": "The One Question to Ask Any Long PDF",
+      "hook": "Don't ask AI to summarize your PDF. Ask this instead.",
+      "scenes": [
+        {
+          "voiceover": "Don't ask AI to summarize your PDF. Ask this instead.",
+          "card": {
+            "kind": "title",
+            "heading": "Better than 'summarize'",
+            "lines": [
+              "One question"
+            ]
+          }
+        },
+        {
+          "voiceover": "List every deadline, number and action this document asks of me, in a table: what, who, when.",
+          "card": {
+            "kind": "chat",
+            "heading": "Ask this",
+            "lines": [
+              "You: List every deadline, number",
+              "You: and action this asks of me.",
+              "You: Table: what, who, when."
+            ]
+          }
+        },
+        {
+          "voiceover": "Now that date buried on page thirty-seven is right at the top. Check it against the PDF before you rely on it. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "Then check it",
+            "lines": [
+              "Buried dates found",
+              "Check against the PDF"
+            ]
+          }
+        }
+      ],
+      "description": "A better prompt than 'summarize this': ask ChatGPT or NotebookLM for every deadline, number and action in a long PDF, as a table.",
+      "tags": [
+        "chatgpt pdf",
+        "summarize pdf",
+        "chatgpt prompts for work",
+        "ai for documents",
+        "long pdf ai"
+      ]
+    },
+    {
+      "title": "Why Your AI PDF Summary Looks Wrong",
+      "hook": "Your AI summary looks thin or strange? This is usually why.",
+      "scenes": [
+        {
+          "voiceover": "Your AI summary of a PDF looks thin or strange? This is usually why.",
+          "card": {
+            "kind": "warning",
+            "heading": "Weird summary?",
+            "lines": [
+              "Check the PDF first"
+            ]
+          }
+        },
+        {
+          "voiceover": "If the PDF is a scan or a photo of paper, the AI may struggle to read the text. Try to select a word in it. If you can't, that's the problem.",
+          "card": {
+            "kind": "steps",
+            "heading": "The quick test",
+            "lines": [
+              "Try to select a word",
+              "Can't? It's a scan"
+            ]
+          }
+        },
+        {
+          "voiceover": "Find a clearer copy with real text, and the summary gets much better. Follow for more.",
+          "card": {
+            "kind": "tip",
+            "heading": "The fix",
+            "lines": [
+              "Use a copy with real text",
+              "Summary improves"
+            ]
+          }
+        }
+      ],
+      "description": "Why ChatGPT or NotebookLM gives a poor summary of a scanned PDF, and a 5-second test to spot the problem.",
+      "tags": [
+        "scanned pdf",
+        "chatgpt pdf not working",
+        "summarize pdf",
+        "notebooklm",
+        "ai pdf tips"
+      ]
+    }
+  ],
+  "fact_check": [
+    "NotebookLM is free at notebooklm.google.com with a Google account, and you create a 'notebook' and add sources to it (check current wording in the app)",
+    "NotebookLM accepts PDF uploads, Google Drive files, Google Docs, website links and pasted text as sources",
+    "NotebookLM answers show numbered citations you can click to see the source passage",
+    "NotebookLM's Audio Overview turns sources into a spoken conversation between two AI hosts, and can take a few minutes to generate",
+    "ChatGPT's free plan lets you attach a PDF via the + or paperclip button in the chat box (free plans limit uploads)",
+    "'In 60 seconds / about a minute' is a rough time for upload plus answer; a very long PDF may take longer. The title says 60 Seconds; keep or pick a title option without it",
+    "Scanned PDFs (images of paper) may be read poorly; worded as 'may'",
+    "The video says 'page thirty-seven' only as an example, not a claim about a real document",
+    "The description should include all six prompts"
+  ]
+}
