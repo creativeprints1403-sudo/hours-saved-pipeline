@@ -1,8 +1,8 @@
 Google token allows: drive.file
-Using script: /home/runner/work/hours-saved-pipeline/hours-saved-pipeline/plans/6.json
+Using script: /home/runner/work/hours-saved-pipeline/hours-saved-pipeline/plans/7.json
 Rendering long video
 Rendering Short 1
 Rendering Short 2
 Rendering Short 3
-Saved to Drive: https://drive.google.com/drive/folders/1IdfxYodtAySpbtFNjQjB9MrpW8P5DDos
-Finished: /home/runner/work/hours-saved-pipeline/hours-saved-pipeline/out/6-chatgpt-vs-claude-vs-gemini-for-work-honest-test
+Saved to Drive: https://drive.google.com/drive/folders/1c-FseBg8iJkTFTGNTT9T2zj9qWSdfRuZ
+Finished: /home/runner/work/hours-saved-pipeline/hours-saved-pipeline/out/7-summarise-a-50-page-pdf-in-60-seconds
