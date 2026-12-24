@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-08",
+  "roundup": true,
+  "title": "Gemini 4 Live Talks Back in 0.4 Seconds + 2 More AI Stories",
+  "title_options": [
+    "Gemini 4 Live Talks Back in 0.4 Seconds + 2 More AI Stories",
+    "AI News: Gemini 4 Live, Free Qwen4, and an Encryption Warning",
+    "This Week in AI: Google's Instant Voice AI and a Free Laptop Model"
+  ],
+  "thumbnail_words": "AI JUST GOT FASTER",
+  "description_intro": "Google's Gemini 4 Live now answers out loud in about 0.39 seconds and translates 70+ languages live, Alibaba released a free open model you can run on a laptop, and eight tech giants told everyone to upgrade their encryption. Here's what each one means for you.",
+  "tags": ["ai news", "gemini 4 live", "gemini live translate", "qwen4", "qwen4 35b", "ollama", "post quantum encryption", "nsa warning", "google ai", "alibaba ai", "open source ai", "ai this week"],
+  "intro_voiceover": "Google's new voice AI now answers you faster than most people can. A free AI model you can run on your own laptop just dropped. And eight of the biggest tech companies sent out the same warning. Here's this week in AI.",
+  "outro_voiceover": "Which of these matters most to you? Tell me in the comments. And subscribe for AI news every Monday and Thursday, checked against the source.",
+  "stories": [
+    {
+      "headline": "Google launches Gemini 4 Live and Gemini 4 Live Translate",
+      "tag": "JUST LAUNCHED",
+      "source_name": "Google blog",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "published": "Dec 2, 2026",
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png",
+      "highlight": "Gemini 4 Live cuts the wait before it starts talking by more than three times, to about 0.39 seconds.",
+      "key_points": ["Answers out loud in about 0.39 seconds", "Live Translate: 70+ languages", "In the Gemini app and Google Translate now", "Smart glasses ship December 10"],
+      "chapter": "Gemini 4 Live",
+      "long_voiceover": "Google launched Gemini 4 Live, its new real-time voice model. The headline number: it starts answering in about 0.39 seconds, more than three times faster than the version before. That's quicker than most people reply in a normal conversation. It's rolling out now in Gemini Live in the Gemini app and in Search Live. Google also launched Gemini 4 Live Translate, which translates speech live across more than 70 languages. It's coming to the Google Translate app on Android and iPhone, and to Google Meet for eligible subscribers and Workspace customers. And Google's new smart glasses, which can use it, ship on December 10. If you've ever given up on a voice assistant because of that awkward pause, this is the update to try.",
+      "short": {
+        "title": "Gemini 4 Live Answers in 0.4 Seconds",
+        "hook": "Google's AI now talks back faster than you.",
+        "voiceover": "Google just launched Gemini 4 Live. It starts answering in about 0.39 seconds, more than three times faster than before. That's quicker than most people reply in a real conversation. It also comes with Live Translate, which translates speech live in more than 70 languages, right in the Google Translate app. It's rolling out now in the Gemini app. Would you actually talk to your phone if it answered this fast?",
+        "description": "Google's Gemini 4 Live voice AI now answers in about 0.39 seconds, and Gemini 4 Live Translate does live speech translation in 70+ languages.",
+        "tags": ["gemini 4 live", "gemini live", "google translate", "live translate", "google ai", "voice ai"]
+      }
+    },
+    {
+      "headline": "Alibaba releases Qwen4-35B-A3B under Apache 2.0",
+      "tag": "FREE NOW",
+      "source_name": "Flavio Copes",
+      "source_url": "https://flaviocopes.com/qwen4-35b-a3b/",
+      "published": "Dec 4, 2026",
+      "highlight": "Qwen4-35B-A3B is open under Apache 2.0, has a one-million-token context, and runs on a 48 GB Mac with Ollama.",
+      "key_points": ["Free and open: Apache 2.0", "Runs on a laptop with Ollama", "Reads 1 million tokens at once", "Try it: ollama pull qwen4"],
+      "chapter": "Free Qwen4 model",
+      "long_voiceover": "Alibaba released Qwen4-35B-A3B, a free open model under the Apache 2.0 licence, so anyone can use it, even commercially. It has 35 billion parameters, but only about 3 billion work on each word, which is why it runs on ordinary hardware. One reviewer ran it on a Mac with 48 gigabytes of memory using Ollama, at more than 60 words a second, and says 32 gigabyte Macs can work for smaller jobs. It can read about a million tokens at once, that's several books. It beats Alibaba's previous model on most coding tests, but it still trails the top cloud models on the hardest problems. To try it, update Ollama and type ollama pull qwen4.",
+      "short": {
+        "title": "Free AI Model That Runs on Your Laptop: Qwen4",
+        "hook": "This AI is free and runs on your laptop.",
+        "voiceover": "Alibaba just released Qwen4-35B-A3B under the Apache 2.0 licence, so it's free to use, even for business. Only about 3 billion of its 35 billion parameters work at a time, so it runs on a 48 gigabyte Mac with Ollama, at more than 60 words a second. It reads about a million tokens at once. It's not as strong as the top cloud models on the hardest problems, but it's private and free. Would you run your AI offline?",
+        "description": "Qwen4-35B-A3B from Alibaba is a free Apache 2.0 open model you can run locally with Ollama.",
+        "tags": ["qwen4", "qwen4 35b", "ollama", "local ai", "open source ai", "free ai"]
+      }
+    },
+    {
+      "headline": "Tech giants urge shift to post-quantum encryption after US warning",
+      "tag": "WARNING",
+      "source_name": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning",
+      "published": "Dec 3, 2026",
+      "highlight": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle urged organisations to move to post-quantum encryption as soon as possible.",
+      "key_points": ["8 tech giants, one warning", "NSA: older encryption is at risk", "Officials: no immediate widespread threat", "Upgrade systems as soon as possible"],
+      "chapter": "Encryption warning",
+      "long_voiceover": "Eight of the biggest tech companies, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, put out a joint statement. They want organisations to move to post-quantum encryption as soon as possible. It follows a warning from the US National Security Agency, which said AI companies had disclosed discoveries affecting older encryption standards, and told government networks to speed up the switch. Officials also said they don't see an immediate, widespread threat. Cloudflare's CEO called it urgent and said the new standards might better be called post-AI. For you, the simple step is the usual one: keep your phone, browser and apps updated, because that's how the new encryption reaches you.",
+      "short": {
+        "title": "8 Tech Giants Just Issued the Same Warning",
+        "hook": "Apple, Google and OpenAI all agree on one thing.",
+        "voiceover": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle just asked everyone to move to post-quantum encryption as soon as possible. It follows a US National Security Agency warning that AI discoveries affect older encryption standards. Officials say there's no immediate, widespread threat, but they want systems upgraded fast. What can you do? Keep your phone, browser and apps updated. Did you know AI could affect encryption?",
+        "description": "Eight tech giants including Apple, Google and OpenAI urged a move to post-quantum encryption after an NSA warning.",
+        "tags": ["post quantum encryption", "nsa warning", "cybersecurity", "ai security", "encryption", "tech news"]
+      }
+    }
+  ],
+  "fact_check": [
+    "Gemini 4 Live: about 0.39 s to first audio, 3x faster than Gemini 3.8 Live; Live Translate 70+ languages; glasses ship Dec 10 (https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)",
+    "Qwen4-35B-A3B: Apache 2.0, about 3B active parameters, 1M context, runs on a 48 GB Mac at 63-77 tokens/s (https://flaviocopes.com/qwen4-35b-a3b/)",
+    "The eight companies named and the NSA warning wording (https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning)"
+  ]
+}

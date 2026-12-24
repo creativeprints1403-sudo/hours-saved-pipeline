@@ -1,0 +1,86 @@
+name: AI news - make videos
+
+on:
+  push:
+    branches: [main]
+    paths: ["plans/news/*.json"]   # runs as soon as the scheduled Claude task saves a news script
+  schedule:
+    - cron: "43 6 * * 1,4"         # backup run, in case the push didn't start it
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: "Remake one plan, e.g. plans/news/2026-12-08.json (leave empty for any new ones)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: news-videos
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Cache voice model
+        id: model
+        uses: actions/cache@v4
+        with:
+          path: models/kokoro
+          key: kokoro-en-v0_19
+
+      - name: Download voice model
+        if: steps.model.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p models
+          curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2 | tar xj -C models
+          mv models/kokoro-en-v0_19 models/kokoro
+
+      - name: Make news videos
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          PLAN: ${{ inputs.plan }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          python -m hs.google_apis 2>&1 | tee logs/news-last-run.txt
+          if [ -n "$PLAN" ]; then
+            python -m hs.news_run make --plan "$PLAN" --upload 2>&1 | tee -a logs/news-last-run.txt
+          else
+            python -m hs.news_run pending 2>&1 | tee -a logs/news-last-run.txt
+          fi
+
+      - name: Keep a copy of the files for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-${{ github.run_number }}
+          path: out/*/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save the run log and mark the plan done
+        if: always()
+        run: |
+          git config user.name "hours-saved-bot"
+          git config user.email "hours-saved-bot@users.noreply.github.com"
+          git add news/done.txt logs/news-last-run.txt 2>/dev/null || true
+          git commit -m "AI news run ${{ github.run_number }}: ${{ job.status }}" || exit 0
+          git pull --rebase -q origin main && git push
