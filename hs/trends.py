@@ -225,6 +225,17 @@ def collect():
     return dedupe(ranked), hot
 
 
+def pick(stories, top, per_source=8):
+    """The top stories overall, plus the best few from each source. Hacker News points are much
+    bigger numbers than the others, so without this its developer stories crowd out what the
+    general public is searching for (Google Trends, Google News)."""
+    chosen = stories[:top]
+    for src in {s["source"].split(" (")[0] for s in stories}:
+        mine = [s for s in stories if s["source"].split(" (")[0] == src][:per_source]
+        chosen += [s for s in mine if s not in chosen]
+    return sorted(chosen, key=lambda x: -x["score"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--print", action="store_true")
@@ -235,7 +246,7 @@ def main():
         raise SystemExit("No source answered. The script writer will search the web itself this time.")
     OUT.parent.mkdir(exist_ok=True)
     data = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "hot_names": hot[:25], "stories": stories[: args.top]}
+            "hot_names": hot[:25], "stories": pick(stories, args.top)}
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     print(f"Saved {len(data['stories'])} stories to {OUT.relative_to(ROOT)}")
     if args.print:
