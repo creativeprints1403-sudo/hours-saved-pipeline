@@ -1,0 +1,431 @@
+{
+ "title": "Gemini AI Photo Editing: 10 Free Prompts That Work",
+ "title_options": [
+  "Gemini AI Photo Editing: 10 Free Prompts That Work",
+  "Gemini Photo Editing Prompts: Remove People, Fix Light",
+  "How to Edit Photos With Gemini AI (Free, 10 Prompts)"
+ ],
+ "thumbnail_words": "ONE SENTENCE EDITS",
+ "thumbnail_tool": "Gemini",
+ "thumbnail_before": "Crowd in my holiday photo",
+ "thumbnail_after": "Background cleared",
+ "description_intro": "Ten copy-paste prompts for editing your photos free in Gemini: remove people, fix lighting, swap backgrounds, make product shots and headshots. You'll also learn the one prompt rule that stops AI edits changing things you wanted to keep.",
+ "prompts_used": [
+  "Remove the people in the background. Keep everything else exactly the same.",
+  "Make this photo brighter and warmer, like late afternoon sun. Don't change the faces.",
+  "Replace the background with a plain light grey studio backdrop. Keep the person and their clothes unchanged.",
+  "Remove the coffee cup and the cables from the desk. Fill the space naturally.",
+  "Make the sky blue with a few soft clouds. Leave the building as it is.",
+  "Turn this into a clean product photo on a white background, with a soft shadow underneath.",
+  "Fix the colours: this was taken under yellow indoor light. Make the whites look white.",
+  "Make this a professional headshot: neat background, soft even light. Keep my face exactly as it is.",
+  "Change the shirt colour to navy blue. Don't change anything else.",
+  "Make this photo square for Instagram. Extend the background on both sides so nothing gets cropped out."
+ ],
+ "tags": [
+  "gemini photo editing",
+  "gemini ai photo editing prompts",
+  "gemini prompts",
+  "edit photos with ai free",
+  "remove people from photo",
+  "ai photo editor free",
+  "gemini image editing",
+  "ai headshot free",
+  "product photo ai",
+  "google gemini tutorial",
+  "free ai tools",
+  "ai for beginners"
+ ],
+ "scenes": [
+  {
+   "voiceover": "Ten free prompts that fix your photos in seconds. Remove people from the background, fix bad lighting, swap a messy background for a clean one. You just upload a photo to Gemini and type one sentence. Here are the ten prompts that actually work, and the simple rule that makes them work.",
+   "card": {
+    "kind": "title",
+    "heading": "Gemini Photo Editing",
+    "lines": [
+     "10 copy-paste prompts",
+     "Free in the Gemini app",
+     "No editing skills needed"
+    ]
+   },
+   "chapter": "Intro"
+  },
+  {
+   "voiceover": "Here's what you need. Gemini is Google's AI assistant, and it can now edit photos you upload, not just make new pictures. It's free to use with a Google account. The free plan has a daily limit on images, and Google changes that limit from time to time, so if you hit it, just come back tomorrow. You don't need any other app, and you don't need to know anything about photo editing. If you can describe the change, you can make it.",
+   "card": {
+    "kind": "text",
+    "heading": "What you need",
+    "lines": [
+     "Gemini app or gemini.google.com",
+     "A free Google account",
+     "Free plan has a daily image limit"
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Step one. Open the Gemini app on your phone, or go to gemini dot google dot com on a computer, and sign in. You'll see a chat box, just like any AI chat.",
+   "card": {
+    "kind": "steps",
+    "heading": "Step 1: Open Gemini",
+    "lines": [
+     "1. Open the Gemini app",
+     "2. Or go to gemini.google.com",
+     "3. Sign in with Google"
+    ]
+   },
+   "chapter": "1. Open Gemini"
+  },
+  {
+   "voiceover": "Step two. Tap the plus button next to the chat box and add your photo, from your gallery or your files. Pick a photo that's reasonably sharp. Gemini can fix a lot, but a clear photo always gives a better result.",
+   "card": {
+    "kind": "steps",
+    "heading": "Step 2: Add your photo",
+    "lines": [
+     "1. Tap the + button",
+     "2. Choose your photo",
+     "3. Sharp photos work best"
+    ]
+   },
+   "chapter": "2. Upload a photo"
+  },
+  {
+   "voiceover": "Step three. Type what you want changed, in one plain sentence. And here's the rule that makes every prompt work: say what to change, then say what to keep. If you only say what to change, the AI may change other things too, like faces or colours.",
+   "card": {
+    "kind": "tip",
+    "heading": "The one rule",
+    "lines": [
+     "Say what to change",
+     "Then say what to keep",
+     "\"Keep everything else the same\""
+    ]
+   },
+   "chapter": "3. Write the prompt"
+  },
+  {
+   "voiceover": "Prompt one, the most useful of all. Remove the people in the background. Keep everything else exactly the same. Perfect for holiday photos where a crowd walked into the shot. It works best when the people are small and behind your subject. If someone is standing right in front of a building, Gemini has to guess what was behind them, so check that part closely.",
+   "card": {
+    "kind": "chat",
+    "heading": "Prompt 1: Clear the crowd",
+    "lines": [
+     "You: Remove the people in the background.",
+     "You: Keep everything else exactly the same."
+    ]
+   },
+   "chapter": "4. The 10 prompts"
+  },
+  {
+   "voiceover": "Prompt two fixes dull lighting. Make this photo brighter and warmer, like late afternoon sun. Don't change the faces. Prompt three gives any photo a clean look. Replace the background with a plain light grey studio backdrop, and keep the person and their clothes unchanged. Plain grey or white works for almost anything, from a profile picture to a photo for a work slide.",
+   "card": {
+    "kind": "chat",
+    "heading": "Prompts 2 and 3",
+    "lines": [
+     "You: Brighter and warmer, late afternoon sun.",
+     "You: Don't change the faces.",
+     "You: Plain light grey studio background.",
+     "You: Keep the person unchanged."
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Prompt four tidies a messy scene. Remove the coffee cup and the cables from the desk, and fill the space naturally. Name the exact objects. Remove the clutter is vague, and vague prompts give random results. If there are lots of small things to remove, do them in two or three messages instead of one long list.",
+   "card": {
+    "kind": "chat",
+    "heading": "Prompt 4: Remove objects",
+    "lines": [
+     "You: Remove the coffee cup and the cables.",
+     "You: Fill the space naturally."
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Prompt five saves grey-sky photos. Make the sky blue with a few soft clouds, and leave the building as it is. Prompt six is great if you sell anything online. Turn this into a clean product photo on a white background, with a soft shadow underneath. Shoot the product on any table near a window, and let Gemini do the rest.",
+   "card": {
+    "kind": "chat",
+    "heading": "Prompts 5 and 6",
+    "lines": [
+     "You: Make the sky blue, a few soft clouds.",
+     "You: Leave the building as it is.",
+     "You: Clean product photo, white background,",
+     "You: soft shadow underneath."
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Prompt seven fixes that yellow look you get from indoor lights. Fix the colours: this was taken under yellow indoor light, make the whites look white. Prompt eight makes a headshot for LinkedIn or a work profile. Make this a professional headshot, with a neat background and soft, even light. Keep my face exactly as it is. A selfie taken facing a window gives the best starting point.",
+   "card": {
+    "kind": "chat",
+    "heading": "Prompts 7 and 8",
+    "lines": [
+     "You: Taken under yellow light.",
+     "You: Make the whites look white.",
+     "You: Professional headshot, soft even light.",
+     "You: Keep my face exactly as it is."
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Prompt nine changes one detail. Change the shirt colour to navy blue, and don't change anything else. Prompt ten fixes the size. Make this photo square for Instagram, and extend the background on both sides so nothing gets cropped out. You can do the same for a tall story or a wide banner. Just name the shape you need.",
+   "card": {
+    "kind": "chat",
+    "heading": "Prompts 9 and 10",
+    "lines": [
+     "You: Change the shirt to navy blue.",
+     "You: Don't change anything else.",
+     "You: Make it square for Instagram.",
+     "You: Extend the background, don't crop."
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Step four. Keep going in the same chat. If the result is close but not quite right, don't start again. Reply with a small fix, like: a bit less warm, or: put the lamp back. Gemini edits the last version, so you get there in two or three tries. And if an edit goes badly wrong, say: go back to the previous version, or simply upload the original photo again and start a fresh chat.",
+   "card": {
+    "kind": "steps",
+    "heading": "Step 4: Fix it in the chat",
+    "lines": [
+     "1. Reply in the same chat",
+     "2. Ask for one small change",
+     "3. Two or three tries is normal"
+    ]
+   },
+   "chapter": "5. Refine and save"
+  },
+  {
+   "voiceover": "Step five. When you're happy, tap the image, then download it to save it. Always keep your original photo too, in case you want to start again from scratch. On a phone, the saved image lands in your gallery, so you can post it straight to Instagram, WhatsApp or a listing site.",
+   "card": {
+    "kind": "steps",
+    "heading": "Step 5: Save it",
+    "lines": [
+     "1. Tap the finished image",
+     "2. Download it",
+     "3. Keep your original"
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Three tips. First, one change per message. Ask for a new background and new lighting and a new shirt all at once, and something usually goes wrong. Second, be specific about colours and places: navy blue, not dark. The left side, not over there.",
+   "card": {
+    "kind": "tip",
+    "heading": "Tips 1 and 2",
+    "lines": [
+     "One change per message",
+     "Be specific: \"navy\", not \"dark\"",
+     "Say where: \"on the left\""
+    ]
+   },
+   "chapter": "6. Tips"
+  },
+  {
+   "voiceover": "Third, check faces and hands closely. AI edits can quietly change a smile, an eye or a finger. Zoom in before you post. If a face looks slightly off, ask Gemini to keep the face from the original photo, or edit a version where the face isn't touched.",
+   "card": {
+    "kind": "tip",
+    "heading": "Tip 3: Zoom in",
+    "lines": [
+     "Check faces and hands",
+     "Zoom in before posting",
+     "\"Keep the face from the original\""
+    ]
+   },
+   "chapter": ""
+  },
+  {
+   "voiceover": "Now an honest warning. Gemini marks the images it makes as AI-made, with a small visible mark and a hidden digital watermark. So it's great for social posts, listings and your own photos, but don't use it to change what really happened, and only edit photos of other people with their permission. Text in images can also come out wrong, so check any signs or labels.",
+   "card": {
+    "kind": "warning",
+    "heading": "Know the limits",
+    "lines": [
+     "Edits are marked as AI-made",
+     "Edit others only with permission",
+     "Check any text in the image"
+    ]
+   },
+   "chapter": "7. Limits"
+  },
+  {
+   "voiceover": "Quick recap. Open Gemini, add your photo, and type one sentence: what to change, then what to keep. Fix it in the same chat, one change at a time, and zoom in on faces before you save. All ten prompts are in the description, ready to copy.",
+   "card": {
+    "kind": "recap",
+    "heading": "Recap",
+    "lines": [
+     "Upload a photo to Gemini",
+     "Say what to change, then what to keep",
+     "One change at a time",
+     "All 10 prompts in the description"
+    ]
+   },
+   "chapter": "Recap"
+  },
+  {
+   "voiceover": "Next week: how to use ChatGPT for free, and exactly what you get without paying. Subscribe to Hours Saved so you don't miss it, and tell me in the comments which prompt you tried first.",
+   "card": {
+    "kind": "text",
+    "heading": "Next week",
+    "lines": [
+     "Using ChatGPT for free",
+     "What you get without paying",
+     "Subscribe to Hours Saved"
+    ]
+   },
+   "chapter": ""
+  }
+ ],
+ "shorts": [
+  {
+   "title": "Remove People From Photos Free With Gemini",
+   "hook": "That stranger in your holiday photo? Gone in one sentence.",
+   "scenes": [
+    {
+     "voiceover": "That stranger in your holiday photo? Gone in one sentence.",
+     "card": {
+      "kind": "title",
+      "heading": "Clear the crowd",
+      "lines": [
+       "Free with Gemini"
+      ]
+     }
+    },
+    {
+     "voiceover": "Open the Gemini app, tap plus, and add your photo.",
+     "card": {
+      "kind": "steps",
+      "heading": "Step 1",
+      "lines": [
+       "Open Gemini",
+       "Tap + and add the photo"
+      ]
+     }
+    },
+    {
+     "voiceover": "Then type: remove the people in the background, keep everything else exactly the same. That last part matters. It stops Gemini changing anything else. Follow for more.",
+     "card": {
+      "kind": "chat",
+      "heading": "The prompt",
+      "lines": [
+       "You: Remove the people in the background.",
+       "You: Keep everything else the same."
+      ]
+     }
+    }
+   ],
+   "description": "How to remove people from the background of a photo for free with Gemini, using one prompt that keeps the rest of the photo the same.",
+   "tags": [
+    "remove people from photo",
+    "gemini photo editing",
+    "remove background people free",
+    "ai photo editor free",
+    "gemini prompts"
+   ]
+  },
+  {
+   "title": "The Gemini Prompt Rule That Fixes Bad Edits",
+   "hook": "Your AI photo edits look weird because of one missing sentence.",
+   "scenes": [
+    {
+     "voiceover": "Your AI photo edits look weird because of one missing sentence.",
+     "card": {
+      "kind": "warning",
+      "heading": "Weird AI edits?",
+      "lines": [
+       "Faces change",
+       "Colours shift"
+      ]
+     }
+    },
+    {
+     "voiceover": "When you only say what to change, Gemini may change other things too, like faces or colours.",
+     "card": {
+      "kind": "text",
+      "heading": "The problem",
+      "lines": [
+       "You said what to change",
+       "Not what to keep"
+      ]
+     }
+    },
+    {
+     "voiceover": "So add: keep everything else the same. Or: don't change the faces. Say what to change, then what to keep. Follow for more.",
+     "card": {
+      "kind": "tip",
+      "heading": "The rule",
+      "lines": [
+       "Say what to change",
+       "Then what to keep"
+      ]
+     }
+    }
+   ],
+   "description": "Why Gemini AI photo edits change faces and colours, and the one sentence to add to your prompt so it only changes what you asked.",
+   "tags": [
+    "gemini photo editing",
+    "gemini prompts",
+    "ai photo edit tips",
+    "gemini image editing",
+    "ai prompt tips"
+   ]
+  },
+  {
+   "title": "Free LinkedIn Headshot From a Selfie With Gemini",
+   "hook": "No photographer? Turn a selfie into a work headshot for free.",
+   "scenes": [
+    {
+     "voiceover": "No photographer? Turn a selfie into a work headshot for free.",
+     "card": {
+      "kind": "title",
+      "heading": "Selfie to headshot",
+      "lines": [
+       "Free with Gemini"
+      ]
+     }
+    },
+    {
+     "voiceover": "Upload a clear selfie to Gemini and type: make this a professional headshot, neat background, soft even light. Keep my face exactly as it is.",
+     "card": {
+      "kind": "chat",
+      "heading": "The prompt",
+      "lines": [
+       "You: Professional headshot,",
+       "You: neat background, soft even light.",
+       "You: Keep my face exactly as it is."
+      ]
+     }
+    },
+    {
+     "voiceover": "Then zoom in on your eyes and smile before you use it. AI can change small details. Follow for more.",
+     "card": {
+      "kind": "tip",
+      "heading": "Check it",
+      "lines": [
+       "Zoom in on the face",
+       "Then download"
+      ]
+     }
+    }
+   ],
+   "description": "Turn a selfie into a professional LinkedIn headshot for free with a Gemini prompt that keeps your face the same, plus what to check first.",
+   "tags": [
+    "ai headshot free",
+    "linkedin headshot ai",
+    "gemini headshot prompt",
+    "selfie to headshot",
+    "gemini photo editing"
+   ]
+  }
+ ],
+ "fact_check": [
+  "The Gemini app and gemini.google.com let free users upload a photo and edit it with a text prompt (Google's image model, currently branded Nano Banana; the video doesn't name the model)",
+  "The free plan has a daily image limit that Google changes; the video says only that a limit exists",
+  "Photos are added with the + button next to the chat box (check current icon/wording)",
+  "Follow-up messages in the same chat edit the latest version of the image",
+  "Gemini-made images carry a visible mark and an invisible SynthID watermark (check the visible mark still applies on the free plan)",
+  "Download: tap the image, then the download option (check wording in the app)",
+  "Results vary: test 2-3 of the prompts on a real photo before posting so the claims hold up",
+  "Image editing may not be available in every country or for under-18 accounts",
+  "The description should include all ten prompts"
+ ]
+}
