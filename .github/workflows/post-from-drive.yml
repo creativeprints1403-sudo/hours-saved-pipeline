@@ -1,0 +1,51 @@
+name: Post videos from Drive
+
+# Uploads the finished videos waiting in Drive to YouTube as scheduled posts (long videos one a
+# day at 7:30 pm IST, Shorts at 12 pm and 5 pm IST). Runs daily; YouTube's free quota allows
+# about 6 uploads a day, so each run does at most 5.
+on:
+  schedule:
+    - cron: "40 4 * * *"
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Most videos to upload in this run"
+        default: "5"
+      dry_run:
+        description: "Only list what would be posted"
+        type: boolean
+        default: false
+  push:
+    branches: [post-from-drive]
+
+permissions:
+  contents: write
+
+concurrency: post-from-drive
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_YOUTUBE_REFRESH_TOKEN: ${{ secrets.GOOGLE_YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Post
+        run: python -m hs.post_from_drive --max ${{ inputs.max || '5' }} ${{ (inputs.dry_run || github.event_name == 'push') && '--dry-run' || '' }}
+      - name: Save the schedule
+        if: always() && github.event_name != 'push'
+        run: |
+          git config user.name "hours-saved-bot"
+          git config user.email "hours-saved-bot@users.noreply.github.com"
+          git add logs/posted.json 2>/dev/null || exit 0
+          git commit -m "Posted videos from Drive" || exit 0
+          git pull --rebase -q && git push
