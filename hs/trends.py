@@ -19,6 +19,7 @@ import json
 import math
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -42,10 +43,17 @@ before says said say report reports first big top best vs via using use used mak
 here there one two three year years day days week today ai""".split())
 
 
-def _get(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def _get(url, timeout=20, retries=2):
+    """Fetch a URL. On HTTP 429 (Google rate-limits GitHub's shared IPs) wait and try again."""
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == retries:
+                raise
+            time.sleep(10 * (attempt + 1))
 
 
 def _hours_ago(ts):
@@ -102,7 +110,13 @@ def google_news():
               "AI model launch", "Nvidia AI", "Meta AI", "AI agent"]:
         url = ("https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q="
                + urllib.parse.quote(q + " when:2d"))
-        for rank, it in enumerate(_rss_items(_get(url))):
+        time.sleep(2)  # spread the queries out so Google doesn't rate-limit the runner
+        try:
+            items = list(_rss_items(_get(url)))
+        except Exception as e:  # one blocked query shouldn't lose the others
+            print(f"  Google News '{q}': skipped ({e})")
+            continue
+        for rank, it in enumerate(items):
             title = it.findtext("title") or ""
             src = it.findtext("source") or "Google News"
             title = re.sub(r"\s+-\s+[^-]+$", "", title).strip()  # drop " - Publisher"
@@ -122,10 +136,23 @@ def google_news():
 
 
 def google_trends():
-    """Today's fastest-rising US searches; keeps only the AI ones, with their approximate volume."""
+    """Today's fastest-rising searches in the US and India; keeps only the AI ones, with their
+    approximate volume. India is the channel owner's home market."""
     ns = {"ht": "https://trends.google.com/trending/rss"}
     out = []
-    for it in _rss_items(_get("https://trends.google.com/trending/rss?geo=US")):
+    for geo in ["US", "IN"]:
+        try:
+            items = list(_rss_items(_get(f"https://trends.google.com/trending/rss?geo={geo}")))
+        except Exception as e:
+            print(f"  Google Trends {geo}: skipped ({e})")
+            continue
+        out += _trend_items(items, ns, geo)
+    return out
+
+
+def _trend_items(items, ns, geo):
+    out = []
+    for it in items:
         term = it.findtext("title") or ""
         news = [n.findtext("ht:news_item_title", namespaces=ns) or "" for n in it.findall("ht:news_item", ns)]
         if not AI_WORDS.search(" ".join([term] + news)):
@@ -134,7 +161,7 @@ def google_trends():
         first = it.find("ht:news_item", ns)
         out.append({"title": f"{term}: {news[0]}" if news else term,
                     "url": first.findtext("ht:news_item_url", namespaces=ns) if first is not None else "",
-                    "source": "Google Trends (US searches)", "engagement": min(400, traffic // 250),
+                    "source": f"Google Trends ({geo} searches)", "engagement": min(400, traffic // 250),
                     "hours_ago": 6.0, "search_term": term, "search_volume": traffic})
     return out
 
