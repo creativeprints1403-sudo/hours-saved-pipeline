@@ -21,7 +21,7 @@ def main():
         for v in yt.videos().list(part="snippet,status,statistics,contentDetails",
                                   id=",".join(ids[start:start + 50])).execute()["items"]:
             st = v.get("statistics", {})
-            rows.append((v["snippet"]["publishedAt"][:10], v["status"]["privacyStatus"],
+            rows.append((v["snippet"]["publishedAt"][:10], v["status"]["privacyStatus"] + (f" until {v['status']['publishAt'][:16]}" if v["status"].get("publishAt") else ""),
                          v["contentDetails"]["duration"], int(st.get("viewCount", 0)),
                          st.get("likeCount", "-"), st.get("commentCount", "-"), v["snippet"]["title"]))
     print(f"\nUploads found: {len(rows)}")
