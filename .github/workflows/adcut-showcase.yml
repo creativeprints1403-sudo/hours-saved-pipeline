@@ -1,0 +1,53 @@
+name: Add AdCut showcase ads
+
+# Each video ends by playing a real ad made with AdCut. To add ads to the rotation, put lines
+# like this in assets/adcut/add.txt and commit it (on any branch):
+#   christmas-motion | https://adcut.onrender.com/api/projects/.../output?t=...&download=1 | From 3 product photos
+# This downloads each video into assets/adcut/, saves its caption, deletes add.txt and commits.
+# For the AdCut Short and the "how AdCut works" part, also add assets/adcut/<name>.json with the
+# ad's headline, offer, cta, style, product and its photos (copies in assets/adcut/photos/).
+# AdCut download links expire after about 6 hours, so add them soon after copying them.
+
+on:
+  push:
+    paths: ["assets/adcut/add.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the ads
+        run: |
+          set -euo pipefail
+          f=assets/adcut/add.txt
+          [ -f "$f" ] || { echo "Nothing to add"; exit 0; }
+          while IFS='|' read -r name url caption; do
+            name=$(echo "$name" | tr -cd 'a-z0-9-')
+            url=$(echo "$url" | xargs)
+            caption=$(echo "$caption" | xargs)
+            [ -n "$name" ] && [ -n "$url" ] || continue
+            curl -fsSL --max-time 300 "$url" -o "assets/adcut/$name.mp4"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "assets/adcut/$name.mp4" < /dev/null || true
+            python3 - "assets/adcut/$name.json" "$caption" <<'PY'
+          import json, os, sys
+          path, caption = sys.argv[1], sys.argv[2]
+          meta = json.load(open(path)) if os.path.exists(path) else {}
+          if caption:
+              meta["caption"] = caption
+          json.dump(meta, open(path, "w"), indent=2, ensure_ascii=False)
+          PY
+            echo "Added $name"
+          done < "$f"
+          git rm -q "$f"
+      - name: Commit
+        run: |
+          git config user.name "hours-saved-bot"
+          git config user.email "hours-saved-bot@users.noreply.github.com"
+          git add assets/adcut
+          git commit -m "Add AdCut showcase ads" || exit 0
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
