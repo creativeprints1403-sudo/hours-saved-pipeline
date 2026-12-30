@@ -1,0 +1,15 @@
+# Trending AI news series settings. Edit on GitHub (pencil icon), no code needed.
+# How the series works: NEWS.md
+
+enabled = true
+shorts_per_run = 3          # stories made into Shorts each run (Monday and Thursday)
+drive_folder = "Hours Saved - AI news"
+
+# Publish times in UTC, for US viewers. 14:00 UTC = 7:30 pm IST = 9 am New York.
+short_times = ["14:00", "19:00", "23:30"]
+long_time = "16:00"         # the Monday roundup video
+
+# AdCut: its lines at the top of the description and its end card on the roundup.
+# The AdCut comment is never posted on news videos (they are not AdCut videos).
+adcut_description = true
+adcut_end_card = true
