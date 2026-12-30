@@ -109,7 +109,15 @@ def main():
         for v in yt.videos().list(part="snippet", id=",".join(ids[s:s + 50])).execute()["items"]:
             on_channel.add(v["snippet"]["title"].strip().lower())
     on_channel |= {e["title"].strip().lower() for e in log}
-    todo = [i for i in items if i["title"].strip().lower() not in on_channel]
+
+    def posted(title):  # titles are sometimes shortened or added to when posted by hand
+        t = re.sub(r"[^a-z0-9 ]", "", title.lower()).strip()
+        return any(t.startswith(c) or c.startswith(t) for c in
+                   (re.sub(r"[^a-z0-9 ]", "", x).strip() for x in on_channel) if len(c) >= 20)
+
+    # A folder whose long video was posted by hand had its Shorts posted too (often under other titles).
+    done_folders = {i["folder"] for i in items if not i["short"] and posted(i["title"])}
+    todo = [i for i in items if i["folder"] not in done_folders and not posted(i["title"])]
     print(f"Drive has {len(items)} videos; {len(todo)} not on the channel yet.")
 
     gens = {False: slots(log, False, now), True: slots(log, True, now)}
