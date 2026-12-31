@@ -38,13 +38,27 @@ def parse_sheet(text):
         desc = re.search(r"\nDESCRIPTION:\n(.*?)\n\nTAGS:\n", block, re.S).group(1).strip()
         tags = re.search(r"\nTAGS:\n(.*)\n", block).group(1)
         thumb = re.search(r"\nTHUMBNAIL: (\S+)", block)
+        post_at = re.search(r"\nPOST AT: \w+ (\d+ \w+), (\d+:\d+ [AP]M) IST", block)
         out[m.group(1)] = {"title": title, "description": desc,
                            "tags": [t.strip() for t in tags.split(",") if t.strip()],
-                           "thumbnail": thumb.group(1) if thumb else None}
+                           "thumbnail": thumb.group(1) if thumb else None,
+                           "post_at": _ist(*post_at.groups()) if post_at else None}
     return out
 
 
-def drive_items(drive, root_name):
+def _ist(day_month, clock, now=None):
+    """'31 Dec', '07:30 PM' (IST, no year) -> UTC datetime in the year that puts it nearest to now."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    best = None
+    for year in (now.year - 1, now.year, now.year + 1):
+        t = dt.datetime.strptime(f"{day_month} {year} {clock}", "%d %b %Y %I:%M %p").replace(tzinfo=ist)
+        if best is None or abs(t - now) < abs(best - now):
+            best = t
+    return best.astimezone(dt.timezone.utc)
+
+
+def drive_items(drive, root_name, news=False):
     root = drive.files().list(q=f"name = '{root_name}' and mimeType = 'application/vnd.google-apps.folder' "
                                 "and trashed = false", fields="files(id)").execute()["files"]
     if not root:
@@ -63,9 +77,9 @@ def drive_items(drive, root_name):
         for name, meta in sheet.items():
             if name in files:
                 items.append({**meta, "folder": sub["name"], "topic": topic, "file": name,
-                              "file_id": files[name], "short": name.startswith("short"),
+                              "file_id": files[name], "short": "short" in name, "news": news,
                               "thumb_id": files.get(meta["thumbnail"]) if meta["thumbnail"] else None})
-    return sorted(items, key=lambda i: (i["short"], i["topic"], i["file"]))
+    return items
 
 
 def download(drive, file_id, path):
@@ -78,7 +92,7 @@ def download(drive, file_id, path):
 
 def slots(log, short, now):
     """Next free publish times after everything already scheduled of this kind."""
-    used = [dt.datetime.fromisoformat(e["publish_at"]) for e in log if e["short"] == short]
+    used = [dt.datetime.fromisoformat(e["publish_at"]) for e in log if e["short"] == short and not e.get("news")]
     t = max(used + [now + dt.timedelta(hours=1)])
     hours = SHORT_HOURS if short else [LONG_HOUR]
     day = t.date()
@@ -91,6 +105,15 @@ def slots(log, short, now):
         day += dt.timedelta(days=1)
 
 
+def _news_folder():
+    import tomllib
+    f = ROOT / "news.toml"
+    if not f.exists():
+        return None
+    n = tomllib.loads(f.read_text())
+    return n.get("drive_folder", "Hours Saved - AI news") if n.get("enabled", True) else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=5)
@@ -101,7 +124,13 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
 
     drive = build("drive", "v3", credentials=google_apis._creds(), cache_discovery=False)
-    items = drive_items(drive, cfg["youtube"]["drive_folder"])
+    news_folder = _news_folder()
+    # News first (it goes stale), then long tutorials (oldest topic first), then their Shorts.
+    items = drive_items(drive, news_folder, news=True) if news_folder else []
+    items = sorted(items, key=lambda i: (i["post_at"] or now, i["file"]))
+    items = [i for i in items if not i["post_at"] or i["post_at"] > now - dt.timedelta(hours=24)]
+    items += sorted(drive_items(drive, cfg["youtube"]["drive_folder"]),
+                    key=lambda i: (i["short"], i["topic"], i["file"]))
     yt = google_apis.youtube_promo()   # switches to the YouTube token from here on
     _, ids = google_apis.channel_uploads(yt)
     on_channel = set()
@@ -123,8 +152,13 @@ def main():
     gens = {False: slots(log, False, now), True: slots(log, True, now)}
     work = Path("/tmp/post-from-drive")
     work.mkdir(exist_ok=True)
+    news_after = now + dt.timedelta(minutes=20)
     for it in todo[: args.max]:
-        when = next(gens[it["short"]])
+        if it["news"]:  # at its own planned time, or soon if that has passed; 3 h apart
+            when = max(it["post_at"] or news_after, news_after)
+            news_after = when + dt.timedelta(hours=3)
+        else:
+            when = next(gens[it["short"]])
         print(f"{'Short' if it['short'] else 'Long '} {it['folder']}/{it['file']}: {it['title']} "
               f"-> {when:%a %d %b %H:%M} UTC")
         if args.dry_run:
@@ -132,7 +166,7 @@ def main():
         path = work / f"{it['folder']}-{it['file']}"
         download(drive, it["file_id"], path)
         body = {"snippet": {"title": it["title"][:100], "description": it["description"][:5000],
-                            "tags": it["tags"][:30], "categoryId": cfg["youtube"]["category_id"],
+                            "tags": it["tags"][:30], "categoryId": "25" if it["news"] else cfg["youtube"]["category_id"],
                             "defaultLanguage": "en"},
                 "status": {"privacyStatus": "private", "publishAt": when.strftime("%Y-%m-%dT%H:%M:%SZ"),
                            "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}}
@@ -152,7 +186,7 @@ def main():
                 yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(tp))).execute()
             except Exception as e:  # custom thumbnails need a verified channel
                 print(f"  thumbnail skipped: {e}")
-        log.append({"title": it["title"], "video_id": vid, "short": it["short"], "folder": it["folder"],
+        log.append({"title": it["title"], "video_id": vid, "short": it["short"], "news": it["news"], "folder": it["folder"],
                     "file": it["file"], "publish_at": when.isoformat(), "uploaded": now.isoformat()})
         LOG.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
         path.unlink()

@@ -1,11 +1,16 @@
 name: Post videos from Drive
 
-# Uploads the finished videos waiting in Drive to YouTube as scheduled posts (long videos one a
+# Uploads the finished videos waiting in Drive (tutorials and the AI news Shorts) to YouTube as scheduled posts (long videos one a
 # day at 7:30 pm IST, Shorts at 12 pm and 5 pm IST). Runs daily; YouTube's free quota allows
 # about 6 uploads a day, so each run does at most 5.
 on:
   schedule:
     - cron: "40 4 * * *"
+  # Straight after new videos reach Drive, so news goes out while it's fresh
+  # (GitHub sometimes runs scheduled jobs late or skips them).
+  workflow_run:
+    workflows: ["AI news - make videos", "Weekly videos"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       max:
@@ -16,7 +21,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: [post-from-drive]
+    branches: [post-from-drive, post-news]
 
 permissions:
   contents: write
