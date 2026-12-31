@@ -1,412 +1,612 @@
 {
- "generated": "2026-12-30T06:16:21Z",
- "hot_names": [],
+ "generated": "2026-12-31T10:34:15Z",
+ "hot_names": [
+  [
+   "spacex",
+   2
+  ],
+  [
+   "grok",
+   2
+  ],
+  [
+   "anthropic",
+   2
+  ],
+  [
+   "every",
+   2
+  ],
+  [
+   "humans",
+   2
+  ],
+  [
+   "replace",
+   2
+  ],
+  [
+   "nobody",
+   2
+  ],
+  [
+   "show",
+   2
+  ],
+  [
+   "mistral",
+   2
+  ],
+  [
+   "california",
+   2
+  ],
+  [
+   "uk",
+   2
+  ],
+  [
+   "ai-powered",
+   2
+  ],
+  [
+   "stories",
+   2
+  ],
+  [
+   "hacker",
+   2
+  ],
+  [
+   "news",
+   2
+  ],
+  [
+   "meta",
+   2
+  ],
+  [
+   "intelligence",
+   2
+  ],
+  [
+   "internet",
+   2
+  ],
+  [
+   "claude 5.6",
+   2
+  ],
+  [
+   "claude",
+   2
+  ],
+  [
+   "deepseek",
+   2
+  ],
+  [
+   "did",
+   2
+  ],
+  [
+   "github",
+   2
+  ],
+  [
+   "model",
+   2
+  ],
+  [
+   "desktop",
+   2
+  ]
+ ],
  "stories": [
+  {
+   "title": "SpaceX used Anthropic AI to train Grok",
+   "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+   "source": "Hacker News",
+   "engagement": 1370,
+   "hours_ago": 16.4,
+   "discussion": "https://news.ycombinator.com/item?id=51121955",
+   "buzz_sources": 2,
+   "score": 15.93,
+   "also_on": [
+    "Google News (Barron's)",
+    "Google News (Gizmodo)",
+    "Google News (Forbes)",
+    "Google News (Electrek)",
+    "Google News (Yahoo Finance)",
+    "Google News (Yahoo Finance)",
+    "Google News (Digital Trends)",
+    "Google News (ForkLog)",
+    "Google News (조선일보)",
+    "Google News (International Business Times Australia)",
+    "Google News (Livemint)",
+    "Google News (Mezha)",
+    "Google News (Українські Національні Новини (УНН))",
+    "Google News (Anadolu Ajansı)",
+    "Google News (Forbes Australia)",
+    "Google News (Yahoo Tech)",
+    "Google News (Seeking Alpha)",
+    "Google News (Engadget)",
+    "Google News (bloomingbit)",
+    "Google News (Yahoo Finance)",
+    "Google News (Yahoo Tech)",
+    "Google News (Forbes Middle East)",
+    "Google News (Decrypt)",
+    "Google News (Hindustan Times)",
+    "Google News (The Times of India)",
+    "Google News (Notebookcheck)",
+    "Google News (The News International)",
+    "Google News (BASENOR)",
+    "Google News (Yahoo Finance)",
+    "Google News (www.trendingtopics.eu)",
+    "Google News (Startup Fortune)",
+    "Google News (CASRAI)"
+   ]
+  },
+  {
+   "title": "Claude Sift Beacon Evidence",
+   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+   "source": "Hacker News",
+   "engagement": 324,
+   "hours_ago": 1.7,
+   "discussion": "https://news.ycombinator.com/item?id=51130170",
+   "buzz_sources": 2,
+   "score": 15.9
+  },
+  {
+   "title": "Request Your Claude Data",
+   "url": "https://declauding.org/",
+   "source": "Hacker News",
+   "engagement": 336,
+   "hours_ago": 6.2,
+   "discussion": "https://news.ycombinator.com/item?id=51128612",
+   "buzz_sources": 2,
+   "score": 15.05,
+   "also_on": [
+    "Google News (AppleInsider)",
+    "Google News (CNBC)",
+    "Google News (Newswav)",
+    "Google News (India Today)",
+    "Google News (Tech Times)",
+    "Google News (PRESS Insider)",
+    "Google News (Nacionale)",
+    "Google News (WinBuzzer)",
+    "Google News (Latin Times)",
+    "Google News (The Jerusalem Post)",
+    "Google News (The Decoder)",
+    "Google News (USA Today)",
+    "Google News (upi)",
+    "Google News (PCMag)"
+   ]
+  },
+  {
+   "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+   "url": "https://www.hallattorneys.com/dockets/anthropic",
+   "source": "Hacker News",
+   "engagement": 270,
+   "hours_ago": 4.6,
+   "discussion": "https://news.ycombinator.com/item?id=51129158",
+   "buzz_sources": 2,
+   "score": 14.88,
+   "also_on": [
+    "Google News (Notebookcheck)"
+   ]
+  },
+  {
+   "title": "Nobody asked for this AI future",
+   "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+   "source": "Hacker News",
+   "engagement": 609,
+   "hours_ago": 14.3,
+   "discussion": "https://news.ycombinator.com/item?id=51123733",
+   "buzz_sources": 2,
+   "score": 14.74
+  },
+  {
+   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+   "source": "Hacker News",
+   "engagement": 2598,
+   "hours_ago": 29.9,
+   "discussion": "https://news.ycombinator.com/item?id=51114459",
+   "buzz_sources": 2,
+   "score": 14.7
+  },
+  {
+   "title": "California outlaws free AI tools that won't tag your pictures",
+   "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+   "source": "Hacker News",
+   "engagement": 147,
+   "hours_ago": 2.6,
+   "discussion": "https://news.ycombinator.com/item?id=51129875",
+   "buzz_sources": 2,
+   "score": 13.89
+  },
+  {
+   "title": "Claude 5.6 now bans genealogical research?",
+   "url": "https://imgur.com/a/3YQon9a",
+   "source": "Hacker News",
+   "engagement": 298,
+   "hours_ago": 15.3,
+   "discussion": "https://news.ycombinator.com/item?id=51122825",
+   "buzz_sources": 2,
+   "score": 13.15
+  },
   {
    "title": "Why Anthropic is a bad company",
    "url": "https://osano.ai/words/anthropic-is-evil",
    "source": "Hacker News",
-   "engagement": 1289,
-   "hours_ago": 11.7,
+   "engagement": 1514,
+   "hours_ago": 40.0,
    "discussion": "https://news.ycombinator.com/item?id=51107845",
-   "buzz_sources": 1,
-   "score": 10.48,
+   "buzz_sources": 2,
+   "score": 12.45,
    "also_on": [
-    "Hacker News"
+    "Hacker News",
+    "Google News (Smithsonian Magazine)"
    ]
   },
   {
    "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
    "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
    "source": "Hacker News",
-   "engagement": 1755,
-   "hours_ago": 15.8,
+   "engagement": 1935,
+   "hours_ago": 44.1,
    "discussion": "https://news.ycombinator.com/item?id=51104148",
-   "buzz_sources": 1,
-   "score": 10.33
+   "buzz_sources": 2,
+   "score": 12.32
   },
   {
-   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+   "title": "Beating Neural Nets with Code",
+   "url": "https://trinkle23897.github.io/beating-neural-nets/",
    "source": "Hacker News",
-   "engagement": 1514,
-   "hours_ago": 18.6,
-   "discussion": "https://news.ycombinator.com/item?id=51102198",
-   "buzz_sources": 1,
-   "score": 9.81
+   "engagement": 523,
+   "hours_ago": 28.0,
+   "discussion": "https://news.ycombinator.com/item?id=51115249",
+   "buzz_sources": 2,
+   "score": 12.29
   },
   {
-   "title": "Anthropic removes Claude feature that silently scanned your devices",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-   "source": "Hacker News",
-   "engagement": 1150,
-   "hours_ago": 19.1,
-   "discussion": "https://news.ycombinator.com/item?id=51101985",
-   "buzz_sources": 1,
-   "score": 9.43
-  },
-  {
-   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
-   "url": "https://github.com/simeronAI/marlin",
-   "source": "Hacker News",
-   "engagement": 742,
-   "hours_ago": 14.5,
-   "discussion": "https://news.ycombinator.com/item?id=51105330",
-   "buzz_sources": 1,
-   "score": 9.43
+   "title": "Algorithmic Domination and the Crisis of Digital Sovereignty: Self-Improving Artificial Intelligence",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeUliN25majdYVWFSeHVXMUE1TEtVMGIxcm1jdmhId2hzYmxTUzZaRzU5N0o2b0VsVTFzYW5nVXBiWHpkaUZoNjR6N19rZHdwQTY4a2hrS01zdm9UTERDLXFiT3drbFlGcHczMmxsYmRZdkRYNkNCNDFaRGJRSHcwQ0YxbDEzQUdCeDA2NUhWQVd5ZmM2dzg5VlRKTW9QUk03bV9HN3doXzA5b0ctWVpGZ3NGTWRPQzJ2bEtMdlhPMUpZbXM?oc=5",
+   "source": "Google News (politicstoday.org)",
+   "engagement": 57,
+   "hours_ago": 3.3,
+   "buzz_sources": 2,
+   "score": 11.61
   },
   {
    "title": "Removing a fraud prevention test from Claude",
    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
    "source": "Hacker News",
-   "engagement": 2625,
-   "hours_ago": 29.0,
+   "engagement": 2702,
+   "hours_ago": 57.3,
    "discussion": "https://news.ycombinator.com/item?id=51097445",
-   "buzz_sources": 1,
-   "score": 9.29
+   "buzz_sources": 2,
+   "score": 11.44,
+   "also_on": [
+    "Google News (Yahoo Finance)",
+    "Google News (Financial Times)"
+   ]
   },
   {
-   "title": "AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months",
-   "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
-   "source": "Hacker News",
-   "engagement": 205,
-   "hours_ago": 3.5,
-   "discussion": "https://news.ycombinator.com/item?id=51113632",
-   "buzz_sources": 1,
-   "score": 9.05
+   "title": "2027: A Pivotal Year for Global Power Rivalries, Regional Conflicts, and Artificial Intelligence",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxORVh1LWZaLXRsXy1aNkhCQ2xKeS1YTGF5SkJ0Nzk4VzFyQVV1bE1VQjBaX3FOVkd4ZzZMQTFLOTNWeGdJaEw0a2RvTmtqUl9SODB4cl9iQ1BpY1ZlTTFRd3RQNjdHMTItS05MbzdyYktUbmJSeVMxSEVYbUd3ZFZNLWo1QndvZ3FjVDFNdzNrRmVIdEtRZE1RcDdfOERGM1dOaEZxNHF0S3U2SmFVZVBvaW8ycmx0WHduSlBGclhqQ2dxVEwtSkhPcGZQd2R6eXFxQ2xINENkTzlVWVZGRzdnZzU2NzdLdG1GVHc?oc=5",
+   "source": "Google News (Atalayar)",
+   "engagement": 51,
+   "hours_ago": 3.1,
+   "buzz_sources": 2,
+   "score": 11.39,
+   "also_on": [
+    "Google News (Marketplace.org)"
+   ]
   },
   {
-   "title": "Ask HN: What is the end game of AI?",
-   "url": "https://news.ycombinator.com/item?id=51108165",
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
    "source": "Hacker News",
-   "engagement": 349,
-   "hours_ago": 11.3,
-   "discussion": "https://news.ycombinator.com/item?id=51108165",
-   "buzz_sources": 1,
-   "score": 8.85
+   "engagement": 1195,
+   "hours_ago": 47.4,
+   "discussion": "https://news.ycombinator.com/item?id=51101985",
+   "buzz_sources": 2,
+   "score": 11.29,
+   "also_on": [
+    "Google News (The Verge)"
+   ]
   },
   {
-   "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-   "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+   "title": "AlfieHoldingsLimited Launches Alfie CrossSignal: AI Model Comparison Framework for Financial Market Analysis",
+   "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOek9nanpUNFN6QmVCNDJOUlBZN1hxUUMyRHQ0NFN5M3c1YV9uU1ZOcEpPVzVhVEhYeVl4Qk1jeEY1bDNPTXE5dXlOVkdOeTdrdVpwWnFhYmtHVDdVRVBmUWhJM2dxRDdzVzZkNmZzQzNCTlZoUVJOeDhmdnJrMUVsUlo4OXJaOGhWaW51LU55cXdmb29wNFdTaEVCSExnT1NnbEtmVTBOWURfcWFWVWFnY3RaWEFYVm5HT1gxWXFNSjV4aXNqaExYdDl2ejFVQWJrZEdGaDVUdmktM0ZRME95LTd4WklLM09uWXFISGljQ3JkMVFNd2gyQ2VJdXN1ZGhWM0RuZ0c5X2gtZlhHdHfSAZMCQVVfeXFMT2N0NWF3NEZpUGI1MnBFYXNXX09vcFBfRHpfcGxaRzlLbTBabVkzaUNhanBGOWh3T3Q2c3ZlRGhFa1dqN2pxdllWQkRUMU9iajlfeFFiT2xoWTJXSU9QZnhTSkZJczNiVDNvclZKT1ZuaUhKWGljR0FaYVhGUXZDVVJRWnl4SVNnNGlYT2I1LXRLZ3hhdUxLa2tYbGpEZ3JZYWlUZ2hJU19DUEtZLWp2c3NvY3pYcGk1bGh4TFZ6YXNRc0VTS2ZaZW5JRk00TWZLeFNSeDZ3aHZrUjlQU1B2ZTB4MGw1ZlpkQnlWbDR6V0YtbUVmTGxmVWI0NVAxTG1kOVBxb1V5S0k4UHNXVk4tczJieFU?oc=5",
+   "source": "Google News (The Manila Times)",
+   "engagement": 48,
+   "hours_ago": 3.6,
+   "buzz_sources": 2,
+   "score": 11.17
+  },
+  {
+   "title": "AI Memorized the Internet. That's Not Intelligence. – Yann LeCun [video]",
+   "url": "https://www.youtube.com/watch?v=HjKRaty1dU4",
    "source": "Hacker News",
-   "engagement": 132,
-   "hours_ago": 1.6,
-   "discussion": "https://news.ycombinator.com/item?id=51114459",
-   "buzz_sources": 1,
-   "score": 8.64
+   "engagement": 99,
+   "hours_ago": 14.2,
+   "discussion": "https://news.ycombinator.com/item?id=51123829",
+   "buzz_sources": 2,
+   "score": 11.16
+  },
+  {
+   "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+   "url": "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/",
+   "source": "Hacker News",
+   "engagement": 129,
+   "hours_ago": 18.9,
+   "discussion": "https://news.ycombinator.com/item?id=51120164",
+   "buzz_sources": 2,
+   "score": 11.03
+  },
+  {
+   "title": "Claude is refusing to do a ton of math now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+   "source": "Hacker News",
+   "engagement": 163,
+   "hours_ago": 22.4,
+   "discussion": "https://news.ycombinator.com/item?id=51117896",
+   "buzz_sources": 2,
+   "score": 11.0
+  },
+  {
+   "title": "Meta AI boss apologises for using slur and calling humans 'stupid'",
+   "url": "https://www.bbc.com/news/articles/c6877pgrel7jo",
+   "source": "Hacker News",
+   "engagement": 99,
+   "hours_ago": 17.2,
+   "discussion": "https://news.ycombinator.com/item?id=51121343",
+   "buzz_sources": 2,
+   "score": 10.75,
+   "also_on": [
+    "Google News (BBC)",
+    "Google News (TODAY.com)",
+    "Google News (MacRumors)",
+    "Google News (NBC News)",
+    "Google News (GhanaWeb)",
+    "Google News (EUalive)",
+    "Google News (The News International)",
+    "Google News (The Independent)",
+    "Google News (ABC News & Headlines – Australian Broadcasting Corporation)"
+   ]
+  },
+  {
+   "title": "Anthropic is building a program to get right wing medias on board",
+   "url": "https://www.reddit.com/r/Anthropic/comments/1yx9zvt/anthropic_is_building_a_program_to_get_rightwing/",
+   "source": "Hacker News",
+   "engagement": 113,
+   "hours_ago": 19.5,
+   "discussion": "https://news.ycombinator.com/item?id=51119693",
+   "buzz_sources": 2,
+   "score": 10.7
   },
   {
    "title": "Check if Claude Desktop's hidden device check ran on your computer",
    "url": "https://github.com/LayoutXML/Umber-Finch-check",
    "source": "Hacker News",
-   "engagement": 1902,
-   "hours_ago": 33.7,
+   "engagement": 1944,
+   "hours_ago": 61.9,
    "discussion": "https://news.ycombinator.com/item?id=51093851",
-   "buzz_sources": 1,
-   "score": 8.51
-  },
-  {
-   "title": "Every \"rogue AI\" incident was prompted to go rogue",
-   "url": "https://emeraldbook.org/news/dec-2526-2/",
-   "source": "Hacker News",
-   "engagement": 938,
-   "hours_ago": 26.0,
-   "discussion": "https://news.ycombinator.com/item?id=51098769",
-   "buzz_sources": 1,
-   "score": 8.49
-  },
-  {
-   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
-   "url": "https://kantiai.com/",
-   "source": "Hacker News",
-   "engagement": 375,
-   "hours_ago": 15.7,
-   "discussion": "https://news.ycombinator.com/item?id=51104266",
-   "buzz_sources": 1,
-   "score": 8.46
+   "buzz_sources": 2,
+   "score": 10.64
   },
   {
    "title": "The Mind of a DeepSeek Engineer",
    "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
    "source": "Hacker News",
-   "engagement": 1708,
-   "hours_ago": 34.4,
+   "engagement": 1767,
+   "hours_ago": 62.7,
    "discussion": "https://news.ycombinator.com/item?id=51093131",
-   "buzz_sources": 1,
-   "score": 8.35
+   "buzz_sources": 2,
+   "score": 10.46
   },
   {
-   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
-   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
-   "source": "Hacker News",
-   "engagement": 255,
-   "hours_ago": 15.0,
-   "discussion": "https://news.ycombinator.com/item?id=51104907",
-   "buzz_sources": 1,
-   "score": 8.06
-  },
-  {
-   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-   "source": "Hacker News",
-   "engagement": 4693,
-   "hours_ago": 51.7,
-   "discussion": "https://news.ycombinator.com/item?id=51080837",
-   "buzz_sources": 1,
-   "score": 7.95
-  },
-  {
-   "title": "Trust in Claude Is Eroding",
-   "url": "https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding",
-   "source": "Hacker News",
-   "engagement": 144,
-   "hours_ago": 9.5,
-   "discussion": "https://news.ycombinator.com/item?id=51109718",
-   "buzz_sources": 1,
-   "score": 7.89
-  },
-  {
-   "title": "UK jobs being 'devoured' by AI",
-   "url": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed",
-   "source": "Hacker News",
-   "engagement": 307,
-   "hours_ago": 19.6,
-   "discussion": "https://news.ycombinator.com/item?id=51101734",
-   "buzz_sources": 1,
-   "score": 7.84
-  },
-  {
-   "title": "AI Dominates Hacker News: All Top Stories Are AI-Related, 6 About Anthropic",
-   "url": "https://news.ycombinator.com/item?id=51109643",
-   "source": "Hacker News",
-   "engagement": 129,
-   "hours_ago": 9.6,
-   "discussion": "https://news.ycombinator.com/item?id=51109643",
-   "buzz_sources": 1,
-   "score": 7.74
-  },
-  {
-   "title": "Fraude – Anthropic Wall of Shame",
-   "url": "https://edison-land.github.io/fraude/?lang=en",
-   "source": "Hacker News",
-   "engagement": 762,
-   "hours_ago": 33.6,
-   "discussion": "https://news.ycombinator.com/item?id=51093899",
-   "buzz_sources": 1,
-   "score": 7.61
-  },
-  {
-   "title": "Claude Deleted the Work. Anthropic Filed the Patent. You're Holding the Bag",
-   "url": "https://darklight1.substack.com/p/claude-deleted-work-anthropic-patent-liability",
-   "source": "Hacker News",
-   "engagement": 127,
-   "hours_ago": 11.2,
-   "discussion": "https://news.ycombinator.com/item?id=51108219",
-   "buzz_sources": 1,
-   "score": 7.56
-  },
-  {
-   "title": "AI is making everything sound the same",
-   "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
-   "source": "Hacker News",
-   "engagement": 317,
-   "hours_ago": 24.5,
-   "discussion": "https://news.ycombinator.com/item?id=51099528",
-   "buzz_sources": 1,
-   "score": 7.44
-  },
-  {
-   "title": "Anthropic ignores training opt-out if your account is flagged for safety review",
-   "url": "https://web.archive.org/web/20261215104839/https://www.anthropic.com/legal/privacy",
-   "source": "Hacker News",
-   "engagement": 133,
-   "hours_ago": 14.1,
-   "discussion": "https://news.ycombinator.com/item?id=51105698",
-   "buzz_sources": 1,
-   "score": 7.35
-  },
-  {
-   "title": "SomebodyGPT – Humans Replace AI",
-   "url": "https://somebodygpt.com/",
-   "source": "Hacker News",
-   "engagement": 761,
-   "hours_ago": 41.6,
-   "discussion": "https://news.ycombinator.com/item?id=51086663",
-   "buzz_sources": 1,
-   "score": 7.03
-  },
-  {
-   "title": "Two New Anthropic Fingerprinting Software Found – Sift and Glistening Summit",
-   "url": "https://www.reddit.com/r/ClaudeCode/comments/1ywsrey/two_new_anthropic_fingerprinting_software_found/",
-   "source": "Hacker News",
+   "title": "Anthropic scrambles to win back trust after Claude app test",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWExLZlctTDc4SUZuUjJfRnBIVmN6M2lBQ1NiX0ZsSFZzclhZWndvTzY4UmE0WGV0VkI1ZUtGU1QxZkxiNEp4dGVMNGVMcHhTcXFSOTNyNTFHN1NSanI0SXdzMVMwYk9wcnVWRmhLaE1HSG85elBTRmxiMy1qckJnWGgyMmRIS2lxZG40?oc=5",
+   "source": "Google News (Yahoo Finance Singapore)",
    "engagement": 57,
-   "hours_ago": 7.4,
-   "discussion": "https://news.ycombinator.com/item?id=51111464",
-   "buzz_sources": 1,
-   "score": 6.87
-  },
-  {
-   "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
-   "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
-   "source": "Hacker News",
-   "engagement": 1523,
-   "hours_ago": 55.2,
-   "discussion": "https://news.ycombinator.com/item?id=51079241",
-   "buzz_sources": 1,
-   "score": 6.8,
+   "hours_ago": 11.3,
+   "buzz_sources": 2,
+   "score": 10.45,
    "also_on": [
     "Hacker News"
    ]
   },
   {
-   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-   "url": "https://github.com/colombo-77/trapman",
+   "title": "Every \"rogue AI\" incident was prompted to go rogue",
+   "url": "https://emeraldbook.org/news/dec-2526-2/",
    "source": "Hacker News",
-   "engagement": 113,
-   "hours_ago": 18.8,
-   "discussion": "https://news.ycombinator.com/item?id=51102137",
-   "buzz_sources": 1,
-   "score": 6.75
+   "engagement": 966,
+   "hours_ago": 54.3,
+   "discussion": "https://news.ycombinator.com/item?id=51098769",
+   "buzz_sources": 2,
+   "score": 10.36
   },
   {
-   "title": "Mistral AI discloses breach, asks users to rotate credentials",
-   "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+   "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+   "url": "https://kantiai.com/",
    "source": "Hacker News",
-   "engagement": 222,
-   "hours_ago": 36.2,
-   "discussion": "https://news.ycombinator.com/item?id=51091536",
-   "buzz_sources": 1,
-   "score": 6.22
+   "engagement": 427,
+   "hours_ago": 44.0,
+   "discussion": "https://news.ycombinator.com/item?id=51104266",
+   "buzz_sources": 2,
+   "score": 10.16
   },
   {
-   "title": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
-   "url": "https://news.ycombinator.com/item?id=51080871",
-   "source": "Hacker News",
-   "engagement": 581,
-   "hours_ago": 51.7,
-   "discussion": "https://news.ycombinator.com/item?id=51080871",
-   "buzz_sources": 1,
-   "score": 6.19
+   "title": "Meta AI agent Muse helps save baby",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdTk3YUNySWRZZC16NFpZOElKOTQ3R25lM0NMekpMNldZSG9KU2U2YndNd1JLSE96YjYtT09CNXNVSXZkU1ZaX1lxelJXZTJ5R1JUSVF6VTJUeWJDZGpHbUN3VWxKZDRrdmZPRW9Da0doLTJPVlVlRjRmTllicUF1Q3Z5ME0tSWFkYWNSQ2djcURteHRWY3c?oc=5",
+   "source": "Google News (Israel Hayom)",
+   "engagement": 30,
+   "hours_ago": 3.6,
+   "buzz_sources": 2,
+   "score": 10.13
   },
   {
-   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-   "source": "Hacker News",
-   "engagement": 1127,
-   "hours_ago": 64.8,
-   "discussion": "https://news.ycombinator.com/item?id=51073598",
-   "buzz_sources": 1,
-   "score": 6.1
+   "title": "OpenAI Reportedly Weighs ‘Full Vertical Integration’ As AI Reshapes Silicon and Data Centers",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNLThRZ0NoZndwdXdtNWJESmMzTlg2cnJDa2d2SnhGNmI2RVZ3ald1YnRldzdNdkxLa3lvODNwQ005NnMwZldpRlJaZ0wzUklzLTlaV0dycldLUUQ2ZTY0TTAtbWc5Q1ZlQnFZTU15SGZEV0RsTm1HZXV1M1BMTkNvdF82bmNYVU9hYWFhZ1JUcG9GdXpFbG8tR1F5VGE0akpFbDQ2bw?oc=5",
+   "source": "Google News (Yahoo Finance)",
+   "engagement": 48,
+   "hours_ago": 11.4,
+   "buzz_sources": 2,
+   "score": 10.09
   },
   {
-   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
-   "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
-   "source": "Hacker News",
-   "engagement": 44,
-   "hours_ago": 13.7,
-   "discussion": "https://news.ycombinator.com/item?id=51106096",
-   "buzz_sources": 1,
-   "score": 6.02
+   "title": "I asked Gemini, ChatGPT, and Claude for my 2027 goals; one AI knew me best",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRTNDQ3NsTXkwWTJ5a3lxNjc3UkEtT0lpMi1uMkZEdnU2bjdDTmVmMW1SZW9xemZvRTVLTm5lN2twZlBBa190V0xMOF9OZDhjeTFFYWFheE52SFRjNGpHaUtJUzNyX3BxT2VRRFlySTIydnMzTGkwOS1hUUFCVWo1NHBwNDVRcW91YkEyZw?oc=5",
+   "source": "Google News (Android Police)",
+   "engagement": 60,
+   "hours_ago": 15.8,
+   "buzz_sources": 2,
+   "score": 9.97
   },
   {
-   "title": "AI in 2050: Three obsessions and a utopia",
-   "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
-   "source": "Hacker News",
-   "engagement": 508,
-   "hours_ago": 53.9,
-   "discussion": "https://news.ycombinator.com/item?id=51079804",
-   "buzz_sources": 1,
-   "score": 5.97
+   "title": "Musk on Claude at SpaceX: ‘They did not cut us off, I cut them off’",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMnRFZGZyU2wzeFlMR3MyMzY0dTMtMlhkRExaQi1WaGRwVnFUU2dvbzUxTExDUi1EUHJ4bDNJV1NPVjZQOTRoSG1uYmFVRjlFNHMzRzhpdWtMZGZtM3ZIOUxHMW44TFlkZEJPWk5hT0RJbGVlemNJaUtuclBrTGVGeWUwUko?oc=5",
+   "source": "Google News (The Next Web)",
+   "engagement": 45,
+   "hours_ago": 11.6,
+   "buzz_sources": 2,
+   "score": 9.93,
+   "also_on": [
+    "Google News (Tesla North)",
+    "Google News (Nacionale)"
+   ]
   },
   {
-   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-   "url": "https://www.nippon.com/en/articles/-/58275",
+   "title": "The 'No Claude' license hit 25,000 GitHub stars in 10 days, updated",
+   "url": "https://thenewstack.io/no-claude-license-mitnc/",
    "source": "Hacker News",
-   "engagement": 1140,
-   "hours_ago": 69.0,
-   "discussion": "https://news.ycombinator.com/item?id=51072023",
-   "buzz_sources": 1,
-   "score": 5.93
+   "engagement": 56,
+   "hours_ago": 15.4,
+   "discussion": "https://news.ycombinator.com/item?id=51122781",
+   "buzz_sources": 2,
+   "score": 9.89,
+   "also_on": [
+    "Google News (The New Stack)"
+   ]
   },
   {
-   "title": "Anthropic under fire for hoovering up metadata on Claude users",
-   "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+   "title": "Meta AI chief: Humans are 'retards' and tech will replace them",
+   "url": "https://www.thetimes.com/uk/technology-uk/article/meta-ai-chief-humans-alexandr-wang-ttnk5qg9g",
    "source": "Hacker News",
-   "engagement": 83,
-   "hours_ago": 25.2,
-   "discussion": "https://news.ycombinator.com/item?id=51099141",
-   "buzz_sources": 1,
-   "score": 5.93
+   "engagement": 45,
+   "hours_ago": 12.0,
+   "discussion": "https://news.ycombinator.com/item?id=51125536",
+   "buzz_sources": 2,
+   "score": 9.88,
+   "also_on": [
+    "Hacker News",
+    "Google News (Forbes)",
+    "Google News (CNN)",
+    "Google News (PPC Land)",
+    "Google News (Gizmodo)"
+   ]
   },
   {
-   "title": "AI debt insurance cost surges to record level",
-   "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude?",
+   "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
    "source": "Hacker News",
-   "engagement": 570,
-   "hours_ago": 58.8,
-   "discussion": "https://news.ycombinator.com/item?id=51077249",
-   "buzz_sources": 1,
-   "score": 5.83
+   "engagement": 326,
+   "hours_ago": 43.3,
+   "discussion": "https://news.ycombinator.com/item?id=51104907",
+   "buzz_sources": 2,
+   "score": 9.84
   },
   {
-   "title": "American companies must protect 'open-weight' AI from regulatory capture",
-   "url": "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
-   "source": "Hacker News",
-   "engagement": 103,
-   "hours_ago": 30.6,
-   "discussion": "https://news.ycombinator.com/item?id=51096430",
-   "buzz_sources": 1,
-   "score": 5.81
+   "title": "Meta’s AI Chief Under Fire for Remarks Disparaging Humans",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRGxvOXIxb2Rla1RLZDlwcHd6b2Y2eUtTSUZiN0pqanVQUU1tb3VaTDlwZXBfTnRUYTVmQ1RZTzhrcFFZRUhVTDFFOUFQQ3BuakFWSkZVSENLMVp1VlRDbXFVR3NJcW1pczlETGlUYlpkeDhpdkFmLTNNRkgwN3dDb2JFdmxaZTNCUU42MkFWN3FNZS0xcExzVg?oc=5",
+   "source": "Google News (WSJ)",
+   "engagement": 51,
+   "hours_ago": 14.7,
+   "buzz_sources": 2,
+   "score": 9.79,
+   "also_on": [
+    "Google News (Startup Fortune)",
+    "Google News (Ynetnews)"
+   ]
   },
   {
-   "title": "Doomerism is more exhausting than AI",
-   "url": "https://news.ycombinator.com/item?id=51089986",
-   "source": "Hacker News",
-   "engagement": 152,
-   "hours_ago": 37.8,
-   "discussion": "https://news.ycombinator.com/item?id=51089986",
-   "buzz_sources": 1,
-   "score": 5.76
+   "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeFNSNlpoWjU3U0ZOcU84QkVjMURuaXBpQldLY0NmMEVic1ZPMHZFdHJOOEdsUDI2VU5hS21ESDVzcjYxbUhaVmJsQmx3YlhId01HTUxial9ERllxd3Z2b25VVGdQMXA1TG9UeDRPZGdrSXlhT1RRQkRXVks3RGlDUHpCNkFtRlNFOE43Yw?oc=5",
+   "source": "Google News (The Guardian)",
+   "engagement": 48,
+   "hours_ago": 14.7,
+   "buzz_sources": 2,
+   "score": 9.68,
+   "also_on": [
+    "Google News (San Francisco Chronicle)",
+    "Google News (Fortune)",
+    "Google News (NBC News)",
+    "Google News (NBC News)",
+    "Google News (AI Weekly)",
+    "Google News (Daily Herald)",
+    "Google News (Neowin)",
+    "Google News (The American Bazaar)",
+    "Google News (PBS)",
+    "Google News (AsAmNews)",
+    "Google News (CNN)",
+    "Google News (CNN)",
+    "Google News (Howl.Link)"
+   ]
   },
   {
-   "title": "AI will go down as the worst invention by humankind",
-   "url": "https://ivanca.github.io/ai/2026/12/28/ai-will-go-down-as-the-worst-invention-by-humankind/",
-   "source": "Hacker News",
-   "engagement": 175,
-   "hours_ago": 40.9,
-   "discussion": "https://news.ycombinator.com/item?id=51087197",
-   "buzz_sources": 1,
-   "score": 5.72
+   "title": "Kiapi Launches: One API Platform for Every Frontier AI Model",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHRTY0ZnRkZKWlRXd0dOX3ZiTDJ4RTRVZ3FlMnFQRTdZWnBxWDkyNFQ1MlpKMFY0Sy15R3B3RlBIQzJLTURDOUd5NXJwT1VuR2ZjdFk1ZW5mSkFxQTBmSm81OTFhV19VLVZsOHUxbE4xTjB6cUJ1M2tZVEh2Q0pSeUNlRWY0RHo3MzhrcmFwZEF4V1FiZXdYak9sUnlxU0VHX2RrVUl5a3ZUeGxpR1JoRzF3?oc=5",
+   "source": "Google News (IndyStar)",
+   "engagement": 60,
+   "hours_ago": 18.6,
+   "buzz_sources": 2,
+   "score": 9.64
   },
   {
-   "title": "Dedicated Cryptanalysis Safeguards for Gemini",
-   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-   "source": "Hacker News",
-   "engagement": 625,
-   "hours_ago": 63.3,
-   "discussion": "https://news.ycombinator.com/item?id=51074534",
-   "buzz_sources": 1,
-   "score": 5.71
+   "title": "Critical Perspectives on Artificial Intelligence (AI)",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWmNoRU04WmxER3Q4ZHJ1YzhsTDhUcERVbWNxOHFRNzlQQ1V0NTdkSjVIbHNlanlEMnlERURVWHVLRnNVM2FKNXFfVWc5TlozdDhhczJGT0ptNmlKdTgyemprSGJIMUUtUmljT1UzQUNqUzdZYnhKS05LWUtEZlFiaVhyYm9KMmVO?oc=5",
+   "source": "Google News (New Politics)",
+   "engagement": 27,
+   "hours_ago": 6.5,
+   "buzz_sources": 2,
+   "score": 9.52
   },
   {
-   "title": "Claude Desktop ran hidden system checks on users' PCs",
-   "url": "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/",
+   "title": "Fraude – Anthropic Wall of Shame",
+   "url": "https://edison-land.github.io/fraude/?lang=en",
    "source": "Hacker News",
-   "engagement": 111,
-   "hours_ago": 35.4,
-   "discussion": "https://news.ycombinator.com/item?id=51092266",
-   "buzz_sources": 1,
-   "score": 5.59
+   "engagement": 773,
+   "hours_ago": 61.9,
+   "discussion": "https://news.ycombinator.com/item?id=51093899",
+   "buzz_sources": 2,
+   "score": 9.49
   },
   {
-   "title": "Things AI won't do in 2027",
-   "url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
-   "source": "Hacker News",
-   "engagement": 317,
-   "hours_ago": 59.0,
-   "discussion": "https://news.ycombinator.com/item?id=51077159",
-   "buzz_sources": 1,
-   "score": 5.36
+   "title": "2027 Issue Preview: Artificial Intelligence in Public Safety",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWVRPN0VaQ0t5NjBHXzh4b1pQNFJ2UE5TczMwdTZaLUhUMG9DeTVrT09fUG9oZXNVdkdfNXhHbzNJem85Q0dqbWtVRXV5MUlKcU1aOUdHdDY2bi1TZV92U1poc0MycmFVbDVJa1JxMndaVUpRR0QzZ2xJbU43S0N3RTE5TW5sdFdrQzNUSzI4TkpDUUotYmxlck16elF4Wk9EdVFjS3ZUaE9hbFhM?oc=5",
+   "source": "Google News (Conduit Street Blog)",
+   "engagement": 42,
+   "hours_ago": 14.4,
+   "buzz_sources": 2,
+   "score": 9.45
+  },
+  {
+   "title": "Nvidia vs. SpaceX: Here's The Better Artificial Intelligence (AI) Stock to Buy With $1,000 Right Now",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSmVabXExMGNVQ0drVjhEc24xV0oxRVpGTHlfajcwM2k0cUFkM3Y5WG9yU2NzYlNPVDRJcVE3bm5fTGNLOWpGaUtWcnFRR0ZCOXQ4RDJRQ2J2eXA2a3JWVC1uSUFxUC1rMms2WWNlSU9HVzNEeVlhNGlMZ3ZBYmRQNHZOQ3NWclpvZWJtaU5WNkM4U1o2TWwxU2xqYjVmbjktT3B5UWlPQ3dtLWIydmgxb0tlTF8tX2RQRHJqd2FSbFV6bFRSTnBvVjA5SWM1SkU3S0E?oc=5",
+   "source": "Google News (The Motley Fool)",
+   "engagement": 39,
+   "hours_ago": 13.3,
+   "buzz_sources": 2,
+   "score": 9.44,
+   "also_on": [
+    "Google News (Nasdaq)",
+    "Google News (Nasdaq)",
+    "Google News (The Motley Fool)"
+   ]
   }
  ]
 }
