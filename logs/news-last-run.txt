@@ -1,0 +1,6 @@
+Google token allows: drive.file
+Rendering news Short 1: Claude Desktop Ran a Hidden Check on Some PCs
+Rendering news Short 2: PlayStation's New Privacy Policy Covers AI Training
+Rendering news Short 3: Mistral AI Breach: Vibe Users Told to Change Secrets
+Saved to Drive: https://drive.google.com/drive/folders/1QVwgaEFU6HMayqYAeif-gAzoIc2HG2RV
+Finished: /home/runner/work/hours-saved-pipeline/hours-saved-pipeline/out/news-2026-12-31-claude-desktop-ran-a-hidden-ch
