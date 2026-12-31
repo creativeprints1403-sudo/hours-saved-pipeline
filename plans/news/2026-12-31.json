@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-31",
+  "roundup": false,
+  "title": "Claude's Hidden PC Check + PlayStation AI Policy",
+  "title_options": [
+    "Claude's Hidden PC Check + PlayStation AI Policy",
+    "AI Privacy News: Claude Desktop, PlayStation and Mistral",
+    "Three AI Privacy Stories to Know Before 2027"
+  ],
+  "thumbnail_words": "CHECK YOUR SETTINGS",
+  "description_intro": "Anthropic turned off a hidden fraud check in the Claude desktop app, Sony's PlayStation privacy policy now covers training AI on player data, and Mistral AI told some Vibe users to change their secrets after a break-in. Here's what each one means for you.",
+  "tags": [
+    "ai news",
+    "claude desktop",
+    "anthropic",
+    "umber finch",
+    "playstation privacy policy",
+    "sony ai",
+    "mistral ai",
+    "mistral vibe breach",
+    "ai privacy",
+    "data privacy",
+    "ai this week"
+  ],
+  "intro_voiceover": "The Claude desktop app quietly checked some users' computers for two weeks. PlayStation's privacy policy now covers training AI on your data. And an AI company told users to change their passwords. Here's this week in AI.",
+  "outro_voiceover": "Which of these worries you most? Tell me in the comments. And subscribe for AI news every Monday and Thursday, checked against the source.",
+  "stories": [
+    {
+      "headline": "Anthropic turns off a fraud prevention test in Claude Desktop",
+      "tag": "PRIVACY",
+      "source_name": "Claude Help Center",
+      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "published": "Dec 27, 2026",
+      "image_url": "",
+      "highlight": "From December 15 to 27, a test in Claude Desktop collected device details from fewer than 10% of Free, Pro, Max and Ultra accounts.",
+      "key_points": [
+        "Ran Dec 15 to 27 in Claude Desktop",
+        "Reached under 10% of consumer accounts",
+        "Anthropic: it did not read your chats",
+        "Turned off, data being deleted"
+      ],
+      "chapter": "Claude Desktop check",
+      "long_voiceover": "Users found a hidden module called Umber Finch inside the Claude desktop app, and Anthropic has now explained it. It was a fraud prevention test that ran from December 15 to 27, aimed at people who create fake accounts in bulk and resell them. It reached fewer than 10 percent of Free, Pro, Max and Ultra accounts using the desktop app. Depending on the device, it collected things like hashed device IDs, hardware specs, the operating system version, whether antivirus and disk encryption were on, VPN use, time zone and country. Anthropic says it did not read your chats, your documents or anything you typed. It also admits the code was broader than the test needed. The test is off for everyone, the data is being deleted, and updating the app removes the code. A similar test in the phone apps is off too.",
+      "short": {
+        "title": "Claude Desktop Ran a Hidden Check on Some PCs",
+        "hook": "Claude's desktop app quietly checked some users' PCs.",
+        "voiceover": "Anthropic says that from December 15 to 27, a fraud prevention test in the Claude desktop app collected device details from fewer than 10 percent of Free, Pro, Max and Ultra accounts. Think hashed device IDs, hardware specs, antivirus status, VPN use and country. It was meant to catch people reselling fake accounts. Anthropic says it never read your chats or documents. The test is now off, the data is being deleted, and updating the app removes the code. Should apps tell you before running checks like this?",
+        "description": "Anthropic turned off a fraud prevention test in the Claude desktop app that collected device details from some accounts between Dec 15 and 27, 2026.",
+        "tags": [
+          "claude desktop",
+          "anthropic",
+          "claude ai",
+          "umber finch",
+          "ai privacy",
+          "tech news"
+        ]
+      }
+    },
+    {
+      "headline": "PlayStation privacy policy now covers training AI on personal data",
+      "tag": "WARNING",
+      "source_name": "Notebookcheck",
+      "source_url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "published": "Dec 27, 2026",
+      "image_url": "",
+      "highlight": "Sony's updated PlayStation Privacy Policy says it may use personal information for developing and training AI and machine learning models.",
+      "key_points": [
+        "Policy Version 10 mentions AI training",
+        "No dedicated AI opt-out setting",
+        "Players are being emailed now",
+        "Keep playing = accepting the terms"
+      ],
+      "chapter": "PlayStation AI policy",
+      "long_voiceover": "Sony updated the PlayStation Privacy Policy, and it now says Sony may use personal information for developing and training artificial intelligence and machine learning models. According to Notebookcheck, the new version took effect on September 29, but players are only getting the email about it now, and earlier versions didn't mention AI. The policy doesn't say exactly which data could be used. On PlayStation, personal information can include voice and text messages, gameplay recordings and support calls. There's no setting to opt out of AI training specifically. You can still limit personalised ads, some device data and voice data for chat transcription. Sony hasn't said whether player data is already being used to train AI. And under the policy, continuing to use PlayStation services counts as accepting it.",
+      "short": {
+        "title": "PlayStation's New Privacy Policy Covers AI Training",
+        "hook": "PlayStation may now train AI on your data.",
+        "voiceover": "Sony's updated PlayStation Privacy Policy says it may use your personal information for developing and training AI models. Players are only being emailed about it now, and according to Notebookcheck there's no setting to opt out of AI training. The policy doesn't say which data counts, but on PlayStation personal information can include voice and text chats and gameplay recordings. Sony hasn't said if it's already doing this. And just by keeping on playing, you accept the policy. Would you stop playing over this?",
+        "description": "Sony's PlayStation Privacy Policy (Version 10) now says personal information may be used to train AI and machine learning models, with no dedicated opt-out.",
+        "tags": [
+          "playstation",
+          "ps5",
+          "sony",
+          "playstation privacy policy",
+          "ai training",
+          "gaming news"
+        ]
+      }
+    },
+    {
+      "headline": "Mistral AI discloses breach, asks Vibe users to rotate credentials",
+      "tag": "WARNING",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "published": "Dec 28, 2026",
+      "image_url": "",
+      "highlight": "An unidentified third party accessed a limited number of Mistral Vibe sandboxes created on 3 and 4 November 2026.",
+      "key_points": [
+        "Hit Vibe sandboxes from Nov 3 and 4",
+        "Users emailed from December 24",
+        "Mistral: contained within hours",
+        "Change any secrets stored in Vibe"
+      ],
+      "chapter": "Mistral breach",
+      "long_voiceover": "Mistral AI, the French company behind the Le Chat assistant, says an unidentified third party got into a limited number of its Vibe coding sandboxes that were created on November 3 and 4. Mistral started emailing affected customers on December 24, about seven weeks later. It says the access was contained within hours, stolen credentials were revoked and the affected sandboxes were shut down. But it also says it cannot confirm precisely which data was in each sandbox or what was copied. Depending on how people used Vibe, that could include source code from GitHub, uploaded files and session history. Mistral hasn't said how many customers were affected. Its advice: rotate any passwords, keys or tokens you stored in Vibe, and check your accounts for anything suspicious.",
+      "short": {
+        "title": "Mistral AI Breach: Vibe Users Told to Change Secrets",
+        "hook": "Hackers got into an AI coding tool.",
+        "voiceover": "Mistral AI, the French company behind Le Chat, says an unidentified third party accessed a limited number of its Vibe coding sandboxes created on November 3 and 4. Customers only started getting emails on December 24. Mistral says it was contained within hours, but it can't confirm exactly what data was copied. That could include code, uploaded files and session history. If you used Vibe, change any passwords, keys or tokens you stored there. Do you trust AI tools with your passwords?",
+        "description": "Mistral AI says an unidentified third party accessed some Vibe sandboxes created on Nov 3-4, 2026, and asked users to rotate their credentials.",
+        "tags": [
+          "mistral ai",
+          "mistral vibe",
+          "data breach",
+          "cybersecurity",
+          "ai coding",
+          "tech news"
+        ]
+      }
+    }
+  ],
+  "fact_check": [
+    "Claude Desktop test ran Dec 15-27, 2026; under 10% of Free, Pro, Max and Ultra accounts; not Team/Enterprise/API; data list; 'did not read your chats, your documents, or anything you typed'; code broader than needed; turned off, data being deleted; mobile test also off (https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude). Module name Umber Finch and Dec 27 X post by Addy Osmani (https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/). Date shown (Dec 27) is when Anthropic said the test was turned off; the Help Center page itself shows no date.",
+    "PlayStation Privacy Policy Version 10 (08.2026) wording 'developing and training artificial intelligence and machine learning models' and no AI-specific opt-out in Choices (https://www.playstation.com/en-us/legal/privacy-policy/). Effective Sep 29, 2026, late-December emails, data types, Sony has not confirmed current use (https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html)",
+    "Mistral Vibe sandboxes created Nov 3-4, 2026; emails from Dec 24; 'contained within hours'; cannot confirm what was copied; number affected not disclosed; rotate secrets (https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/), also reported by TechRadar (https://techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes)"
+  ]
+}
