@@ -43,5 +43,55 @@
   "file": "video.mp4",
   "publish_at": "2027-01-03T14:00:00+00:00",
   "uploaded": "2026-12-30T09:57:23.065546+00:00"
+ },
+ {
+  "title": "Claude Desktop Ran a Hidden Check on Some PCs",
+  "video_id": "dRFCTvwoTKs",
+  "short": true,
+  "news": true,
+  "folder": "news-2026-12-31-claude-desktop-ran-a-hidden-ch",
+  "file": "news-short-1.mp4",
+  "publish_at": "2026-12-31T14:00:00+00:00",
+  "uploaded": "2026-12-31T05:51:25.999043+00:00"
+ },
+ {
+  "title": "PlayStation's New Privacy Policy Covers AI Training",
+  "video_id": "CkM9TXa2wEw",
+  "short": true,
+  "news": true,
+  "folder": "news-2026-12-31-claude-desktop-ran-a-hidden-ch",
+  "file": "news-short-2.mp4",
+  "publish_at": "2026-12-31T19:00:00+00:00",
+  "uploaded": "2026-12-31T05:51:25.999043+00:00"
+ },
+ {
+  "title": "Mistral AI Breach: Vibe Users Told to Change Secrets",
+  "video_id": "CqDcuFUBVbY",
+  "short": true,
+  "news": true,
+  "folder": "news-2026-12-31-claude-desktop-ran-a-hidden-ch",
+  "file": "news-short-3.mp4",
+  "publish_at": "2026-12-31T23:30:00+00:00",
+  "uploaded": "2026-12-31T05:51:25.999043+00:00"
+ },
+ {
+  "title": "Gemini AI Photo Editing: 10 Free Prompts That Work",
+  "video_id": "662WZ5M0M0U",
+  "short": false,
+  "news": false,
+  "folder": "8-gemini-ai-photo-editing-10-free-prompts-that-actua",
+  "file": "video.mp4",
+  "publish_at": "2027-01-04T14:00:00+00:00",
+  "uploaded": "2026-12-31T05:51:25.999043+00:00"
+ },
+ {
+  "title": "Turn Meeting Notes Into a To-Do List",
+  "video_id": "CW82uv5venU",
+  "short": true,
+  "news": false,
+  "folder": "3-turn-any-meeting-into-notes-and-to-dos-automatical",
+  "file": "short-1.mp4",
+  "publish_at": "2026-12-31T11:30:00+00:00",
+  "uploaded": "2026-12-31T05:51:25.999043+00:00"
  }
 ]
