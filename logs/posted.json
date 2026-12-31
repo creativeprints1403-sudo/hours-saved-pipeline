@@ -143,5 +143,55 @@
   "file": "short-3.mp4",
   "publish_at": "2027-01-03T06:30:00+00:00",
   "uploaded": "2026-12-31T12:42:21.570296+00:00"
+ },
+ {
+  "title": "Read a 40-Page Report in 2 Minutes (Free AI)",
+  "video_id": "a9VPz4_mE88",
+  "short": true,
+  "news": false,
+  "folder": "5-7-free-ai-tools-that-save-me-10-hours-a-week",
+  "file": "short-1.mp4",
+  "publish_at": "2027-01-03T11:30:00+00:00",
+  "uploaded": "2026-12-31T14:55:35.985266+00:00"
+ },
+ {
+  "title": "The Free AI Search That Shows Its Sources",
+  "video_id": "8RH1tUz3a1Y",
+  "short": true,
+  "news": false,
+  "folder": "5-7-free-ai-tools-that-save-me-10-hours-a-week",
+  "file": "short-2.mp4",
+  "publish_at": "2027-01-04T06:30:00+00:00",
+  "uploaded": "2026-12-31T14:55:35.985266+00:00"
+ },
+ {
+  "title": "Don't Paste This Into Free AI Tools",
+  "video_id": "_-JsT8SXgHs",
+  "short": true,
+  "news": false,
+  "folder": "5-7-free-ai-tools-that-save-me-10-hours-a-week",
+  "file": "short-3.mp4",
+  "publish_at": "2027-01-04T11:30:00+00:00",
+  "uploaded": "2026-12-31T14:55:35.985266+00:00"
+ },
+ {
+  "title": "ChatGPT vs Claude vs Gemini: The 10-Minute Test",
+  "video_id": "pJRQqflchO0",
+  "short": true,
+  "news": false,
+  "folder": "6-chatgpt-vs-claude-vs-gemini-for-work-honest-test",
+  "file": "short-1.mp4",
+  "publish_at": "2027-01-05T06:30:00+00:00",
+  "uploaded": "2026-12-31T14:55:35.985266+00:00"
+ },
+ {
+  "title": "Which AI Writes the Right Excel Formula?",
+  "video_id": "WfascPBK4ys",
+  "short": true,
+  "news": false,
+  "folder": "6-chatgpt-vs-claude-vs-gemini-for-work-honest-test",
+  "file": "short-2.mp4",
+  "publish_at": "2027-01-05T11:30:00+00:00",
+  "uploaded": "2026-12-31T14:55:35.985266+00:00"
  }
 ]
