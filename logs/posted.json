@@ -93,5 +93,55 @@
   "file": "short-1.mp4",
   "publish_at": "2026-12-31T11:30:00+00:00",
   "uploaded": "2026-12-31T05:51:25.999043+00:00"
+ },
+ {
+  "title": "Get Google Meet Notes Without Typing",
+  "video_id": "H063DD7A0kk",
+  "short": true,
+  "news": false,
+  "folder": "3-turn-any-meeting-into-notes-and-to-dos-automatical",
+  "file": "short-2.mp4",
+  "publish_at": "2027-01-01T06:30:00+00:00",
+  "uploaded": "2026-12-31T12:42:21.570296+00:00"
+ },
+ {
+  "title": "Say This in Meetings So AI Catches It",
+  "video_id": "eBDCtXbJfx4",
+  "short": true,
+  "news": false,
+  "folder": "3-turn-any-meeting-into-notes-and-to-dos-automatical",
+  "file": "short-3.mp4",
+  "publish_at": "2027-01-01T11:30:00+00:00",
+  "uploaded": "2026-12-31T12:42:21.570296+00:00"
+ },
+ {
+  "title": "The AI Presentation Prompt That Works",
+  "video_id": "aoiqFF4_q6w",
+  "short": true,
+  "news": false,
+  "folder": "4-make-a-full-presentation-in-5-minutes-with-ai",
+  "file": "short-1.mp4",
+  "publish_at": "2027-01-02T06:30:00+00:00",
+  "uploaded": "2026-12-31T12:42:21.570296+00:00"
+ },
+ {
+  "title": "Fix This Before AI Builds Your Slides",
+  "video_id": "wvCHLDELmw8",
+  "short": true,
+  "news": false,
+  "folder": "4-make-a-full-presentation-in-5-minutes-with-ai",
+  "file": "short-2.mp4",
+  "publish_at": "2027-01-02T11:30:00+00:00",
+  "uploaded": "2026-12-31T12:42:21.570296+00:00"
+ },
+ {
+  "title": "Check This Before Presenting AI Slides",
+  "video_id": "bNbSasLJbVg",
+  "short": true,
+  "news": false,
+  "folder": "4-make-a-full-presentation-in-5-minutes-with-ai",
+  "file": "short-3.mp4",
+  "publish_at": "2027-01-03T06:30:00+00:00",
+  "uploaded": "2026-12-31T12:42:21.570296+00:00"
  }
 ]
