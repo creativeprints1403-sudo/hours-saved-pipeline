@@ -193,5 +193,55 @@
   "file": "short-2.mp4",
   "publish_at": "2027-01-05T11:30:00+00:00",
   "uploaded": "2026-12-31T14:55:35.985266+00:00"
+ },
+ {
+  "title": "Don't Pay for 3 AI Subscriptions",
+  "video_id": "-zSyTcPVc7E",
+  "short": true,
+  "news": false,
+  "folder": "6-chatgpt-vs-claude-vs-gemini-for-work-honest-test",
+  "file": "short-3.mp4",
+  "publish_at": "2027-01-06T06:30:00+00:00",
+  "uploaded": "2027-01-01T13:10:32.484759+00:00"
+ },
+ {
+  "title": "Check Any AI Summary in Seconds (NotebookLM)",
+  "video_id": "FNPFmjS9gFM",
+  "short": true,
+  "news": false,
+  "folder": "7-summarise-a-50-page-pdf-in-60-seconds",
+  "file": "short-1.mp4",
+  "publish_at": "2027-01-06T11:30:00+00:00",
+  "uploaded": "2027-01-01T13:10:32.484759+00:00"
+ },
+ {
+  "title": "The One Question to Ask Any Long PDF",
+  "video_id": "O5BSwvWaV3A",
+  "short": true,
+  "news": false,
+  "folder": "7-summarise-a-50-page-pdf-in-60-seconds",
+  "file": "short-2.mp4",
+  "publish_at": "2027-01-07T06:30:00+00:00",
+  "uploaded": "2027-01-01T13:10:32.484759+00:00"
+ },
+ {
+  "title": "Why Your AI PDF Summary Looks Wrong",
+  "video_id": "qXBE3HNuH3M",
+  "short": true,
+  "news": false,
+  "folder": "7-summarise-a-50-page-pdf-in-60-seconds",
+  "file": "short-3.mp4",
+  "publish_at": "2027-01-07T11:30:00+00:00",
+  "uploaded": "2027-01-01T13:10:32.484759+00:00"
+ },
+ {
+  "title": "3 product photos → a Reel ad in minutes with AdCut",
+  "video_id": "SIVeKTXMQjs",
+  "short": true,
+  "news": false,
+  "folder": "8-gemini-ai-photo-editing-10-free-prompts-that-actua",
+  "file": "adcut-short.mp4",
+  "publish_at": "2027-01-08T06:30:00+00:00",
+  "uploaded": "2027-01-01T13:10:32.484759+00:00"
  }
 ]
